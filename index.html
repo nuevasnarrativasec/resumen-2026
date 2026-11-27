@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="robots" content="noindex">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --gold-vivid: #f0ce54;
+            --gold-mid: #f6dc87;
+            --gold-pale: #fbeec3;
+            --gold-near-white: #fffdf8;
+            --ink: #111111;
+            --cream: #fffdf7;
+            --stage-size: clamp(300px, 62vw, 640px);
+        }
+
+        *{ box-sizing: border-box; }
+
+        html{ scroll-behavior: smooth; }
+
+        body{
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'Roboto', system-ui, sans-serif;
+        }
+
+        h1, h2, .display{
+            font-family: 'Roboto', system-ui, sans-serif;
+            margin: 0;
+        }
+
+        /* ---------- Hero ---------- */
+
+        .hero{
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            gap: 1.5rem;
+        }
+
+        .hero h1{
+            min-width: 0;
+            max-width: 90vw;
+            font-size: clamp(2.2rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+        }
+
+        .hero p{
+            min-width: 0;
+            max-width: min(32rem, 90vw);
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .scroll-cue{
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #888;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            animation: bob 2.2s ease-in-out infinite;
+        }
+
+        .scroll-cue svg{ width: 14px; height: 14px; }
+
+        @keyframes bob{
+            0%, 100%{ transform: translateY(0); }
+            50%{ transform: translateY(6px); }
+        }
+
+        /* ---------- Wheel nav ---------- */
+
+        .wheel-nav{
+            padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .wheel-hint{
+            min-width: 0;
+            font-size: 0.85rem;
+            color: #8a8a8a;
+            text-align: center;
+            max-width: min(26rem, 90vw);
+        }
+
+        .wheel-stage-wrap{
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .wheel-stage{
+            position: relative;
+            width: var(--stage-size);
+            aspect-ratio: 1 / 1;
+            touch-action: none;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            flex-shrink: 0;
+        }
+
+        .wheel-stage.is-dragging{ cursor: grabbing; }
+
+        .wheel-ring{
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(
+                to bottom left,
+                var(--gold-vivid) 0%,
+                var(--gold-mid) 42%,
+                var(--gold-pale) 72%,
+                var(--gold-near-white) 100%
+            );
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03);
+        }
+
+        .wheel-hole{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 48%;
+            height: 48%;
+            border-radius: 50%;
+            background: var(--cream);
+            transform: translate(-50%, -50%);
+        }
+
+        .wheel-center{
+            position: absolute;
+            top: 50%;
+            left: 85%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .wheel-center .display{
+            font-size: clamp(2.2rem, calc(var(--stage-size) * 0.2), 8rem);
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .wheel-center .d-line{ display: inline; }
+
+        .wheel-items{
+            position: absolute;
+            inset: 0;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wheel-item{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 3;
+            opacity: 1;
+            transition: opacity 0.35s ease;
+        }
+
+        .wheel-item.is-eclipsed{
+            opacity: 0;
+            transition-duration: 0.2s;
+            pointer-events: none;
+        }
+
+        .wheel-item button{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.1rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Roboto', system-ui, sans-serif;
+            font-weight: 700;
+            color: var(--ink);
+            padding: 0.5rem 0.9rem;
+            line-height: 1;
+            white-space: nowrap;
+            border-radius: 999px;
+            transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+        }
+
+        .wheel-item button:focus-visible{
+            outline: 2px solid var(--ink);
+            outline-offset: 3px;
+        }
+
+        .wheel-item .icon{
+            width: 20px;
+            height: 14px;
+            display: block;
+        }
+
+        .wheel-item .icon svg{ width: 100%; height: 100%; display: block; }
+
+        .wheel-item--flag button{ font-size: 0.95rem; }
+
+        .wheel-item--empty{ pointer-events: none; }
+
+        .wheel-item .arrow{
+            display: none;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-color: transparent transparent transparent #000;
+            z-index: 1;
+        }
+
+        /* Flag / ribbon shape for the item parked at the active (left) slot */
+        .wheel-item.is-parked button{
+            background: linear-gradient(to right, var(--gold-pale), var(--gold-mid));
+            padding: 0.6em 1.3em 0.6em 1.8em;
+        }
+
+        .wheel-item.is-parked .arrow{ display: block; }
+
+        .wheel-item button:hover,
+        .wheel-item button:focus-visible{
+            background: var(--ink);
+            color: var(--cream);
+        }
+
+        .wheel-item.is-parked button:hover,
+        .wheel-item.is-parked button:focus-visible{
+            background: var(--ink);
+            outline: 2px solid var(--gold-mid);
+            outline-offset: -3px;
+        }
+
+        .wheel-item button:hover .icon,
+        .wheel-item button:focus-visible .icon{
+            color: var(--cream);
+        }
+
+        @media (prefers-reduced-motion: reduce){
+            .scroll-cue{ animation: none; }
+        }
+
+        /* On narrow screens the wheel runs bigger than the viewport and
+           bleeds off the right edge, matching the mobile reference. */
+        @media (max-width: 640px){
+            .wheel-stage-wrap{
+                width: calc(100% + 3rem);
+                margin-left: -1.5rem;
+                margin-right: -1.5rem;
+                justify-content: flex-start;
+                overflow-x: hidden;
+                padding-left: 6vw;
+            }
+
+            .wheel-stage{
+                --stage-size: 125vw;
+            }
+
+            .wheel-center{
+                left: 50%;
+            }
+
+            .wheel-center .display{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                line-height: 0.82;
+            }
+        }
+
+        /* ---------- Placeholder sections ---------- */
+
+        .section{
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1.5rem;
+            scroll-margin-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .section h2{
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section p{
+            max-width: 34rem;
+            color: #666;
+        }
+
+        .section:nth-of-type(even){ background: #fbf6e8; }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Resumen 2026</h1>
+        <p>Un año en datos, historias y momentos. Gira la rueda para explorar cada sección.</p>
+        <span class="scroll-cue">
+            Explora
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+            </svg>
+        </span>
+    </section>
+
+    <nav class="wheel-nav" id="wheel-anchor" aria-label="Navegación por secciones del resumen 2026">
+        <p class="wheel-hint">Gira la rueda con el scroll del mouse, o mantén presionado y arrastra para explorar. Toca un elemento para ir a esa sección.</p>
+
+        <div class="wheel-stage-wrap">
+            <div class="wheel-stage" id="wheelStage">
+                <div class="wheel-ring" id="wheelRing"></div>
+                <div class="wheel-hole"></div>
+                <div class="wheel-center" id="wheelCenter">
+                    <span class="display"><span class="d-line">20</span><span class="d-line">26</span></span>
+                </div>
+                <ul class="wheel-items" id="wheelItems"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" id="seccion-12-meses">
+        <h2>12 meses</h2>
+        <p>Un recorrido mes a mes por lo más relevante del año.</p>
+    </section>
+
+    <section class="section" id="seccion-nn">
+        <h2>NN</h2>
+        <p>Contenido de la sección NN.</p>
+    </section>
+
+    <section class="section" id="seccion-suscriptores">
+        <h2>Suscriptores</h2>
+        <p>Lo que dejaron nuestros suscriptores este año.</p>
+    </section>
+
+    <section class="section" id="seccion-se">
+        <h2>SE</h2>
+        <p>Contenido de la sección SE.</p>
+    </section>
+
+    <section class="section" id="seccion-destacados">
+        <h2>Destacados</h2>
+        <p>Los momentos que más engagement generaron.</p>
+    </section>
+
+    <section class="section" id="seccion-mas">
+        <h2>Más</h2>
+        <p>Otros datos y cifras del año.</p>
+    </section>
+
+    <section class="section" id="seccion-ec">
+        <h2>EC</h2>
+        <p>Contenido de la sección EC.</p>
+    </section>
+
+    <script>
+    (function(){
+        const stage = document.getElementById('wheelStage');
+        const itemsList = document.getElementById('wheelItems');
+        const centerEl = document.getElementById('wheelCenter');
+
+        const eyeIcon = '<svg viewBox="0 0 24 16" fill="none"><path d="M1 8C5 2 19 2 23 8C19 14 5 14 1 8Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="8" r="3" fill="currentColor"/></svg>';
+        const smileyIcon = '<svg viewBox="0 0 24 14" fill="none"><circle cx="6.5" cy="3" r="1.7" fill="currentColor"/><circle cx="17.5" cy="3" r="1.7" fill="currentColor"/><path d="M4 8C7.5 13 16.5 13 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+        // 8 evenly spaced slots (45deg apart), starting at "left" (180deg in
+        // the atan2 convention used below: 0=right, 90=down, 180=left, 270=up).
+        // One slot is always left empty, matching the reference wheel.
+        const items = [
+            { target: '#seccion-12-meses', flag: true, html: '<span>12</span><span>meses</span>' },
+            { target: '#seccion-nn', html: '<span>NN</span>' },
+            { target: '#seccion-suscriptores', html: '<span>Suscriptores</span>' },
+            { target: '#seccion-se', html: '<span>SE</span><span class="icon">' + eyeIcon + '</span>' },
+            null, // empty slot
+            { target: '#seccion-destacados', html: '<span class="icon">' + smileyIcon + '</span>', ariaLabel: 'Destacados' },
+            { target: '#seccion-mas', html: '<span>Más</span>' },
+            { target: '#seccion-ec', html: '<span>EC</span>' }
+        ];
+
+        const STEP = 45;
+        const STEP_DURATION = 900; // ms to ease from one slot to the next
+        const DWELL = 1800; // ms paused at each slot before advancing
+        const RESUME_DELAY = 1400; // ms before autoplay resumes after interaction
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let rotation = 0;
+        let radius = 0;
+        let stageHalfW = 0;
+        let stageHalfH = 0;
+        let centerBox = { left: 0, right: 0, top: 0, bottom: 0 };
+        let lastInteraction = -Infinity;
+        let dragging = false;
+        let moved = false;
+        let startAngle = 0;
+        let pointerId = null;
+        let currentParked = -1;
+
+        let animActive = false;
+        let animFrom = 0;
+        let animTo = 0;
+        let animStart = 0;
+        let nextStepAt = 0;
+
+        const entries = items.map((item, i) => {
+            const baseAngle = 180 + i * STEP;
+            if (!item) {
+                return { baseAngle, el: null, btn: null };
+            }
+            const li = document.createElement('li');
+            li.className = 'wheel-item' + (item.flag ? ' wheel-item--flag' : '');
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.innerHTML = item.html;
+            if (item.ariaLabel) btn.setAttribute('aria-label', item.ariaLabel);
+            btn.addEventListener('click', () => {
+                if (moved) return;
+                const target = document.querySelector(item.target);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            // Lives outside the button so the button's own clip-path (the
+            // ribbon notch) never clips this arrow, which pokes past the
+            // button's left edge.
+            const arrow = document.createElement('span');
+            arrow.className = 'arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            li.appendChild(arrow);
+
+            li.appendChild(btn);
+            itemsList.appendChild(li);
+
+            return { baseAngle, el: li, btn, arrow };
+        });
+
+        function normalize(deg){
+            return ((deg % 360) + 360) % 360;
+        }
+
+        function angleFromCenter(x, y, cx, cy){
+            return Math.atan2(y - cy, x - cx) * 180 / Math.PI;
+        }
+
+        function updateRadius(){
+            radius = stage.clientWidth * 0.37;
+            stageHalfW = stage.clientWidth / 2;
+            stageHalfH = stage.clientHeight / 2;
+        }
+
+        // Stage-local (relative to the stage's own top-left corner) box of
+        // the "2026" centerpiece, so orbiting items can be hidden while they
+        // would otherwise overlap it.
+        function measureCenterBox(){
+            const stageRect = stage.getBoundingClientRect();
+            const r = centerEl.getBoundingClientRect();
+            centerBox = {
+                left: r.left - stageRect.left,
+                right: r.right - stageRect.left,
+                top: r.top - stageRect.top,
+                bottom: r.bottom - stageRect.top
+            };
+        }
+
+        function measureEntrySize(entry){
+            if (!entry || !entry.el) return;
+            entry.halfW = entry.el.offsetWidth / 2;
+            entry.halfH = entry.el.offsetHeight / 2;
+        }
+
+        function measureAllEntries(){
+            entries.forEach(measureEntrySize);
+        }
+
+        function easeInOutCubic(x){
+            return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+        }
+
+        function applyRibbonClip(btn, arrow){
+            const w = btn.offsetWidth;
+            const h = btn.offsetHeight;
+            if (!w || !h) return;
+            const Rl = h * 0.2;
+            const Nh = h * 0.27;
+            const Nx = h * 0.55;
+            const d = 'M ' + Rl + ' 0 L ' + w + ' 0 L ' + w + ' ' + h + ' L ' + Rl + ' ' + h +
+                ' A ' + Rl + ' ' + Rl + ' 0 0 1 0 ' + (h - Rl) +
+                ' L 0 ' + (h / 2 + Nh) + ' L ' + Nx + ' ' + (h / 2) + ' L 0 ' + (h / 2 - Nh) +
+                ' L 0 ' + Rl + ' A ' + Rl + ' ' + Rl + ' 0 0 1 ' + Rl + ' 0 Z';
+            btn.style.clipPath = "path('" + d + "')";
+
+            // Keep the black arrow's size in sync with the notch it sits in.
+            arrow.style.borderTopWidth = Nh + 'px';
+            arrow.style.borderBottomWidth = Nh + 'px';
+            arrow.style.borderLeftWidth = (Nx + 4) + 'px';
+            arrow.style.left = -(Nx * 0.55) + 'px';
+        }
+
+        function setParked(index){
+            if (index === currentParked) return;
+            if (currentParked !== -1 && entries[currentParked] && entries[currentParked].el) {
+                entries[currentParked].el.classList.remove('is-parked');
+                entries[currentParked].btn.style.clipPath = '';
+                measureEntrySize(entries[currentParked]);
+            }
+            if (index !== -1 && entries[index] && entries[index].el) {
+                entries[index].el.classList.add('is-parked');
+                applyRibbonClip(entries[index].btn, entries[index].arrow);
+                measureEntrySize(entries[index]);
+            }
+            currentParked = index;
+        }
+
+        function render(){
+            let parkedIndex = -1;
+            entries.forEach((entry, idx) => {
+                if (!entry.el) return;
+                const angleDeg = entry.baseAngle + rotation;
+                const rad = angleDeg * Math.PI / 180;
+                const x = radius * Math.cos(rad);
+                const y = radius * Math.sin(rad);
+                entry.el.style.transform = 'translate(-50%, -50%) translate(' + x + 'px, ' + y + 'px)';
+
+                // Hide an item while it would overlap the "2026" centerpiece,
+                // fading it back in once it has moved clear.
+                if (entry.halfW != null) {
+                    const cx = stageHalfW + x;
+                    const cy = stageHalfH + y;
+                    const overlaps = (cx + entry.halfW) > centerBox.left &&
+                        (cx - entry.halfW) < centerBox.right &&
+                        (cy + entry.halfH) > centerBox.top &&
+                        (cy - entry.halfH) < centerBox.bottom;
+                    entry.el.classList.toggle('is-eclipsed', overlaps);
+                }
+
+                const norm = normalize(angleDeg);
+                const diffToLeft = Math.min(Math.abs(norm - 180), 360 - Math.abs(norm - 180));
+                if (diffToLeft < STEP / 2) parkedIndex = idx;
+            });
+            setParked(parkedIndex);
+        }
+
+        function tick(t){
+            if (dragging) {
+                animActive = false;
+                nextStepAt = 0;
+            } else {
+                const idle = performance.now() - lastInteraction > RESUME_DELAY;
+                if (idle && !prefersReducedMotion) {
+                    if (animActive) {
+                        const p = Math.min(1, (t - animStart) / STEP_DURATION);
+                        rotation = animFrom + (animTo - animFrom) * easeInOutCubic(p);
+                        if (p >= 1) {
+                            rotation = animTo;
+                            animActive = false;
+                            nextStepAt = t + DWELL;
+                        }
+                    } else {
+                        if (nextStepAt === 0) nextStepAt = t + DWELL;
+                        if (t >= nextStepAt) {
+                            animActive = true;
+                            animStart = t;
+                            animFrom = rotation;
+                            animTo = rotation + STEP;
+                        }
+                    }
+                } else {
+                    animActive = false;
+                    nextStepAt = 0;
+                }
+            }
+            render();
+            requestAnimationFrame(tick);
+        }
+
+        stage.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            moved = false;
+            stage.classList.add('is-dragging');
+            pointerId = e.pointerId;
+            stage.setPointerCapture(pointerId);
+            const rect = stage.getBoundingClientRect();
+            startAngle = angleFromCenter(e.clientX, e.clientY, rect.left + rect.width / 2, rect.top + rect.height / 2);
+            lastInteraction = performance.now();
+        });
+
+        stage.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const rect = stage.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const current = angleFromCenter(e.clientX, e.clientY, cx, cy);
+            let delta = current - startAngle;
+            delta = ((delta + 180) % 360 + 360) % 360 - 180;
+            if (Math.abs(delta) > 0.5) moved = true;
+            rotation += delta;
+            startAngle = current;
+            lastInteraction = performance.now();
+            render();
+        });
+
+        function endDrag(){
+            dragging = false;
+            stage.classList.remove('is-dragging');
+            if (pointerId !== null) {
+                try { stage.releasePointerCapture(pointerId); } catch (err) {}
+                pointerId = null;
+            }
+        }
+
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
+
+        stage.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            rotation += e.deltaY * 0.12;
+            lastInteraction = performance.now();
+            render();
+        }, { passive: false });
+
+        window.addEventListener('resize', () => {
+            updateRadius();
+            measureCenterBox();
+            measureAllEntries();
+            render();
+            if (currentParked !== -1 && entries[currentParked] && entries[currentParked].el) {
+                applyRibbonClip(entries[currentParked].btn, entries[currentParked].arrow);
+            }
+        });
+
+        updateRadius();
+        measureCenterBox();
+        measureAllEntries();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                measureCenterBox();
+                measureAllEntries();
+            });
+        }
+        requestAnimationFrame(tick);
+    })();
+    </script>
+
+</body>
+</html>
