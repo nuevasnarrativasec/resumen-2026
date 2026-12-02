@@ -9,16 +9,15 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 
     <style>
         :root{
-            --gold-vivid: #f0ce54;
-            --gold-mid: #f6dc87;
-            --gold-pale: #fbeec3;
-            --gold-near-white: #fffdf8;
+            --gold-fill: #f7cd3c;
+            --gold-edge: #e7c028;
             --ink: #111111;
             --cream: #fffdf7;
+            --wheel-font: 'Playfair Display', Georgia, 'Times New Roman', serif;
             --stage-size: clamp(300px, 62vw, 640px);
         }
 
@@ -127,25 +126,20 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            background: linear-gradient(
-                to bottom left,
-                var(--gold-vivid) 0%,
-                var(--gold-mid) 42%,
-                var(--gold-pale) 72%,
-                var(--gold-near-white) 100%
-            );
-            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03);
+            background: var(--gold-fill);
+            box-shadow: inset 0 0 0 calc(var(--stage-size) * 0.016) var(--gold-edge);
         }
 
         .wheel-hole{
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 48%;
-            height: 48%;
+            width: 50%;
+            height: 50%;
             border-radius: 50%;
             background: var(--cream);
             transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 calc(var(--stage-size) * 0.016) var(--gold-edge);
         }
 
         .wheel-center{
@@ -155,14 +149,62 @@
             transform: translate(-50%, -50%);
             z-index: 2;
             pointer-events: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(2.2rem, calc(var(--stage-size) * 0.2), 8rem);
+        }
+
+        .wheel-card{
+            position: absolute;
+            top: 50%;
+            left: -0.25em;
+            right: -0.25em;
+            transform: translateY(-50%);
+            height: 0.62em;
+            /*background: var(--cream);*/
+            /*box-shadow: 0 0.45em 1.2em rgba(0,0,0,0.2);*/
+            z-index: 0;
         }
 
         .wheel-center .display{
-            font-size: clamp(2.2rem, calc(var(--stage-size) * 0.2), 8rem);
+            
+            position: relative;
+            z-index: 1;
+            font-family: var(--wheel-font);
+            font-size: 1.4em;
             font-weight: 900;
             letter-spacing: -0.01em;
             white-space: nowrap;
+            height: 165px;
+            line-height: 115px;
+            background: #ffffff;
+                scale: 1.1;
         }
+            .wheel-center .display::before{
+                    content: '';
+                    position: absolute;
+                    top: -2%;
+                    left: 0;
+                    right: 0;
+                    z-index: -11;
+                    background: linear-gradient(91deg, #f9f9f9, #0c0c0c, #f9f9f9);
+                    background-position-y: 40px;
+                    height: 2px;
+                    filter: blur(3px);
+                }
+            .wheel-center .display::after{
+                content: '';
+                position: absolute;
+                bottom: -2%;
+                left: 0;
+                right: 0;
+                z-index: -11;
+                background: linear-gradient(91deg, #f9f9f9, #0c0c0c, #f9f9f9);
+                background-position-y: 40px;
+                height: 2px;
+                filter: blur(3px);
+            }
 
         .wheel-center .d-line{ display: inline; }
 
@@ -199,7 +241,8 @@
             border: none;
             background: transparent;
             cursor: pointer;
-            font-family: 'Roboto', system-ui, sans-serif;
+            font-family: var(--wheel-font);
+            font-size: clamp(0.95rem, calc(var(--stage-size) * 0.045), 1.6rem);
             font-weight: 700;
             color: var(--ink);
             padding: 0.5rem 0.9rem;
@@ -222,7 +265,16 @@
 
         .wheel-item .icon svg{ width: 100%; height: 100%; display: block; }
 
-        .wheel-item--flag button{ font-size: 0.95rem; }
+        .wheel-item--flag button span:first-child{
+            font-size: 2.1em;
+            font-weight: 900;
+            line-height: 0.85;
+        }
+
+        .wheel-item--flag button span:last-child{
+            font-size: 0.85em;
+            font-weight: 700;
+        }
 
         .wheel-item--empty{ pointer-events: none; }
 
@@ -230,18 +282,15 @@
             display: none;
             position: absolute;
             top: 50%;
+            right: 100%;
+            margin-right: calc(var(--stage-size) * 0.015);
             transform: translateY(-50%);
             width: 0;
             height: 0;
             border-style: solid;
-            border-color: transparent transparent transparent #000;
+            border-width: calc(var(--stage-size) * 0.045) 0 calc(var(--stage-size) * 0.045) calc(var(--stage-size) * 0.075);
+            border-color: transparent transparent transparent var(--ink);
             z-index: 1;
-        }
-
-        /* Flag / ribbon shape for the item parked at the active (left) slot */
-        .wheel-item.is-parked button{
-            background: linear-gradient(to right, var(--gold-pale), var(--gold-mid));
-            padding: 0.6em 1.3em 0.6em 1.8em;
         }
 
         .wheel-item.is-parked .arrow{ display: block; }
@@ -250,13 +299,6 @@
         .wheel-item button:focus-visible{
             background: var(--ink);
             color: var(--cream);
-        }
-
-        .wheel-item.is-parked button:hover,
-        .wheel-item.is-parked button:focus-visible{
-            background: var(--ink);
-            outline: 2px solid var(--gold-mid);
-            outline-offset: -3px;
         }
 
         .wheel-item button:hover .icon,
@@ -292,7 +334,11 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                line-height: 0.82;
+                line-height: 0.68;
+            }
+
+            .wheel-card{
+                height: 1.1em;
             }
         }
 
@@ -345,6 +391,7 @@
                 <div class="wheel-ring" id="wheelRing"></div>
                 <div class="wheel-hole"></div>
                 <div class="wheel-center" id="wheelCenter">
+                    <div class="wheel-card" aria-hidden="true"></div>
                     <span class="display"><span class="d-line">20</span><span class="d-line">26</span></span>
                 </div>
                 <ul class="wheel-items" id="wheelItems"></ul>
@@ -508,36 +555,14 @@
             return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
         }
 
-        function applyRibbonClip(btn, arrow){
-            const w = btn.offsetWidth;
-            const h = btn.offsetHeight;
-            if (!w || !h) return;
-            const Rl = h * 0.2;
-            const Nh = h * 0.27;
-            const Nx = h * 0.55;
-            const d = 'M ' + Rl + ' 0 L ' + w + ' 0 L ' + w + ' ' + h + ' L ' + Rl + ' ' + h +
-                ' A ' + Rl + ' ' + Rl + ' 0 0 1 0 ' + (h - Rl) +
-                ' L 0 ' + (h / 2 + Nh) + ' L ' + Nx + ' ' + (h / 2) + ' L 0 ' + (h / 2 - Nh) +
-                ' L 0 ' + Rl + ' A ' + Rl + ' ' + Rl + ' 0 0 1 ' + Rl + ' 0 Z';
-            btn.style.clipPath = "path('" + d + "')";
-
-            // Keep the black arrow's size in sync with the notch it sits in.
-            arrow.style.borderTopWidth = Nh + 'px';
-            arrow.style.borderBottomWidth = Nh + 'px';
-            arrow.style.borderLeftWidth = (Nx + 4) + 'px';
-            arrow.style.left = -(Nx * 0.55) + 'px';
-        }
-
         function setParked(index){
             if (index === currentParked) return;
             if (currentParked !== -1 && entries[currentParked] && entries[currentParked].el) {
                 entries[currentParked].el.classList.remove('is-parked');
-                entries[currentParked].btn.style.clipPath = '';
                 measureEntrySize(entries[currentParked]);
             }
             if (index !== -1 && entries[index] && entries[index].el) {
                 entries[index].el.classList.add('is-parked');
-                applyRibbonClip(entries[index].btn, entries[index].arrow);
                 measureEntrySize(entries[index]);
             }
             currentParked = index;
@@ -655,9 +680,6 @@
             measureCenterBox();
             measureAllEntries();
             render();
-            if (currentParked !== -1 && entries[currentParked] && entries[currentParked].el) {
-                applyRibbonClip(entries[currentParked].btn, entries[currentParked].arrow);
-            }
         });
 
         updateRadius();
