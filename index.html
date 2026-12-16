@@ -5,695 +5,1438 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resumen 2026</title>
+
+    <link rel="stylesheet" href="./css/style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-
-    <style>
-        :root{
-            --gold-fill: #f7cd3c;
-            --gold-edge: #e7c028;
-            --ink: #111111;
-            --cream: #fffdf7;
-            --wheel-font: 'Playfair Display', Georgia, 'Times New Roman', serif;
-            --stage-size: clamp(300px, 62vw, 640px);
-        }
-
-        *{ box-sizing: border-box; }
-
-        html{ scroll-behavior: smooth; }
-
-        body{
-            margin: 0;
-            background: var(--cream);
-            color: var(--ink);
-            font-family: 'Roboto', system-ui, sans-serif;
-        }
-
-        h1, h2, .display{
-            font-family: 'Roboto', system-ui, sans-serif;
-            margin: 0;
-        }
-
-        /* ---------- Hero ---------- */
-
-        .hero{
-            min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            gap: 1.5rem;
-        }
-
-        .hero h1{
-            min-width: 0;
-            max-width: 90vw;
-            font-size: clamp(2.2rem, 8vw, 5.5rem);
-            font-weight: 900;
-            line-height: 1.05;
-        }
-
-        .hero p{
-            min-width: 0;
-            max-width: min(32rem, 90vw);
-            font-size: 1.05rem;
-            color: #555;
-        }
-
-        .scroll-cue{
-            margin-top: 1rem;
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #888;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.4rem;
-            animation: bob 2.2s ease-in-out infinite;
-        }
-
-        .scroll-cue svg{ width: 14px; height: 14px; }
-
-        @keyframes bob{
-            0%, 100%{ transform: translateY(0); }
-            50%{ transform: translateY(6px); }
-        }
-
-        /* ---------- Wheel nav ---------- */
-
-        .wheel-nav{
-            padding: clamp(3rem, 8vw, 6rem) 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.25rem;
-        }
-
-        .wheel-hint{
-            min-width: 0;
-            font-size: 0.85rem;
-            color: #8a8a8a;
-            text-align: center;
-            max-width: min(26rem, 90vw);
-        }
-
-        .wheel-stage-wrap{
-            display: flex;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .wheel-stage{
-            position: relative;
-            width: var(--stage-size);
-            aspect-ratio: 1 / 1;
-            touch-action: none;
-            cursor: grab;
-            user-select: none;
-            -webkit-user-select: none;
-            flex-shrink: 0;
-        }
-
-        .wheel-stage.is-dragging{ cursor: grabbing; }
-
-        .wheel-ring{
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: var(--gold-fill);
-            box-shadow: inset 0 0 0 calc(var(--stage-size) * 0.016) var(--gold-edge);
-        }
-
-        .wheel-hole{
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 50%;
-            height: 50%;
-            border-radius: 50%;
-            background: var(--cream);
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 0 calc(var(--stage-size) * 0.016) var(--gold-edge);
-        }
-
-        .wheel-center{
-            position: absolute;
-            top: 50%;
-            left: 85%;
-            transform: translate(-50%, -50%);
-            z-index: 2;
-            pointer-events: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(2.2rem, calc(var(--stage-size) * 0.2), 8rem);
-        }
-
-        .wheel-card{
-            position: absolute;
-            top: 50%;
-            left: -0.25em;
-            right: -0.25em;
-            transform: translateY(-50%);
-            height: 0.62em;
-            /*background: var(--cream);*/
-            /*box-shadow: 0 0.45em 1.2em rgba(0,0,0,0.2);*/
-            z-index: 0;
-        }
-
-        .wheel-center .display{
-            
-            position: relative;
-            z-index: 1;
-            font-family: var(--wheel-font);
-            font-size: 1.4em;
-            font-weight: 900;
-            letter-spacing: -0.01em;
-            white-space: nowrap;
-            height: 165px;
-            line-height: 115px;
-            background: #ffffff;
-                scale: 1.1;
-        }
-            .wheel-center .display::before{
-                    content: '';
-                    position: absolute;
-                    top: -2%;
-                    left: 0;
-                    right: 0;
-                    z-index: -11;
-                    background: linear-gradient(91deg, #f9f9f9, #0c0c0c, #f9f9f9);
-                    background-position-y: 40px;
-                    height: 2px;
-                    filter: blur(3px);
-                }
-            .wheel-center .display::after{
-                content: '';
-                position: absolute;
-                bottom: -2%;
-                left: 0;
-                right: 0;
-                z-index: -11;
-                background: linear-gradient(91deg, #f9f9f9, #0c0c0c, #f9f9f9);
-                background-position-y: 40px;
-                height: 2px;
-                filter: blur(3px);
-            }
-
-        .wheel-center .d-line{ display: inline; }
-
-        .wheel-items{
-            position: absolute;
-            inset: 0;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .wheel-item{
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            z-index: 3;
-            opacity: 1;
-            transition: opacity 0.35s ease;
-        }
-
-        .wheel-item.is-eclipsed{
-            opacity: 0;
-            transition-duration: 0.2s;
-            pointer-events: none;
-        }
-
-        .wheel-item button{
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.1rem;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            font-family: var(--wheel-font);
-            font-size: clamp(0.95rem, calc(var(--stage-size) * 0.045), 1.6rem);
-            font-weight: 700;
-            color: var(--ink);
-            padding: 0.5rem 0.9rem;
-            line-height: 1;
-            white-space: nowrap;
-            border-radius: 999px;
-            transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
-        }
-
-        .wheel-item button:focus-visible{
-            outline: 2px solid var(--ink);
-            outline-offset: 3px;
-        }
-
-        .wheel-item .icon{
-            width: 20px;
-            height: 14px;
-            display: block;
-        }
-
-        .wheel-item .icon svg{ width: 100%; height: 100%; display: block; }
-
-        .wheel-item--flag button span:first-child{
-            font-size: 2.1em;
-            font-weight: 900;
-            line-height: 0.85;
-        }
-
-        .wheel-item--flag button span:last-child{
-            font-size: 0.85em;
-            font-weight: 700;
-        }
-
-        .wheel-item--empty{ pointer-events: none; }
-
-        .wheel-item .arrow{
-            display: none;
-            position: absolute;
-            top: 50%;
-            right: 100%;
-            margin-right: calc(var(--stage-size) * 0.015);
-            transform: translateY(-50%);
-            width: 0;
-            height: 0;
-            border-style: solid;
-            border-width: calc(var(--stage-size) * 0.045) 0 calc(var(--stage-size) * 0.045) calc(var(--stage-size) * 0.075);
-            border-color: transparent transparent transparent var(--ink);
-            z-index: 1;
-        }
-
-        .wheel-item.is-parked .arrow{ display: block; }
-
-        .wheel-item button:hover,
-        .wheel-item button:focus-visible{
-            background: var(--ink);
-            color: var(--cream);
-        }
-
-        .wheel-item button:hover .icon,
-        .wheel-item button:focus-visible .icon{
-            color: var(--cream);
-        }
-
-        @media (prefers-reduced-motion: reduce){
-            .scroll-cue{ animation: none; }
-        }
-
-        /* On narrow screens the wheel runs bigger than the viewport and
-           bleeds off the right edge, matching the mobile reference. */
-        @media (max-width: 640px){
-            .wheel-stage-wrap{
-                width: calc(100% + 3rem);
-                margin-left: -1.5rem;
-                margin-right: -1.5rem;
-                justify-content: flex-start;
-                overflow-x: hidden;
-                padding-left: 6vw;
-            }
-
-            .wheel-stage{
-                --stage-size: 125vw;
-            }
-
-            .wheel-center{
-                left: 50%;
-            }
-
-            .wheel-center .display{
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                line-height: 0.68;
-            }
-
-            .wheel-card{
-                height: 1.1em;
-            }
-        }
-
-        /* ---------- Placeholder sections ---------- */
-
-        .section{
-            min-height: 70vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 4rem 1.5rem;
-            scroll-margin-top: 2rem;
-            border-top: 1px solid rgba(0,0,0,0.06);
-        }
-
-        .section h2{
-            font-size: clamp(1.8rem, 5vw, 3rem);
-            font-weight: 900;
-            margin-bottom: 1rem;
-        }
-
-        .section p{
-            max-width: 34rem;
-            color: #666;
-        }
-
-        .section:nth-of-type(even){ background: #fbf6e8; }
-    </style>
+    <link rel="stylesheet" href="https://use.typekit.net/eni6pes.css">
 </head>
 <body>
 
     <section class="hero">
-        <h1>Resumen 2026</h1>
-        <p>Un año en datos, historias y momentos. Gira la rueda para explorar cada sección.</p>
-        <span class="scroll-cue">
-            Explora
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 9l6 6 6-6"/>
-            </svg>
-        </span>
+        <div class="hero__sticky">
+
+            <video class="hero__video" autoplay muted loop playsinline>
+                <source src="./video/video-portada.mp4" type="video/mp4">
+            </video>
+            <div class="hero__overlay"></div>
+
+            <div class="hero__titular-wrap">
+                <h1 class="hero__titular">El año que vivimos juntos.</h1>
+            </div>
+
+            <div class="hero__info">
+                <!--<p class="hero__subtitulo">
+                    <strong>Lorem ipsum dolor sit amet,</strong> consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </p>-->
+
+                <button class="hero__scroll" type="button" aria-label="Bajar">
+                    <img src="./img/flecha-bajar.png" alt="">
+                </button>
+            </div>
+
+        </div>
     </section>
 
-    <nav class="wheel-nav" id="wheel-anchor" aria-label="Navegación por secciones del resumen 2026">
-        <p class="wheel-hint">Gira la rueda con el scroll del mouse, o mantén presionado y arrastra para explorar. Toca un elemento para ir a esa sección.</p>
+    <section class="bajada">
+        <p class="bajada__texto">
+            <strong>Un mundo que cambia y un periodismo que evoluciona.</strong> En un 2026 marcado por decisiones trascendentales para nuestro país, reafirmamos nuestra responsabilidad de informar con rigor e independencia. Nos hicimos nuevas preguntas, investigamos, exploramos otros formatos, innovamos y tendimos nuevos puentes con nuestras audiencias. Porque contar la historia también significa ayudar a comprenderla. Recordemos el año que vivimos juntos.
+        </p>
+    </section>
 
-        <div class="wheel-stage-wrap">
-            <div class="wheel-stage" id="wheelStage">
-                <div class="wheel-ring" id="wheelRing"></div>
-                <div class="wheel-hole"></div>
-                <div class="wheel-center" id="wheelCenter">
-                    <div class="wheel-card" aria-hidden="true"></div>
-                    <span class="display"><span class="d-line">20</span><span class="d-line">26</span></span>
+    <section class="cupula" id="cupula">
+
+        <div class="cupula__edificio">
+            <img src="./img/cupula.png" alt="Edificio histórico de El Comercio" class="cupula__edificio-img">
+            <div class="cupula__fade-bottom"></div>
+            <div class="cupula__fade-right"></div>
+        </div>
+
+        <div class="cupula__contenido">
+
+            <h2 class="cupula__anio">2026</h2>
+
+            <div class="cupula__hint">
+                <img src="./img/icon-deslizar.png" alt="">
+                <span>Desliza y selecciona un tema</span>
+            </div>
+
+            <nav class="cupula__menu" aria-label="Secciones del especial">
+                <span class="cupula__menu-indicator"></span>
+                <div class="cupula__menu-track">
+                    <ul class="cupula__menu-list">
+                        <li><button type="button" class="is-active" data-target="tus-favoritas">Tus favoritas</button></li>
+                        <li><button type="button" data-target="en-imagenes">En imágenes</button></li>
+                        <li><button type="button" data-target="mas-alla-del-titular">Más allá del titular</button></li>
+                        <li><button type="button" data-target="nuestro-adn">Nuestro ADN</button></li>
+                        <li><button type="button" data-target="dale-play">Dale play</button></li>
+                        <li><button type="button" data-target="pasiones-que-nos-unen">Pasiones que nos unen</button></li>
+                        <li><button type="button" data-target="mas-cerca-de-ti">Más cerca de ti</button></li>
+                        <li><button type="button" data-target="asi-lo-contamos">Así lo contamos</button></li>
+                        <li><button type="button" data-target="nos-renovamos">Nos renovamos</button></li>
+                        <li><button type="button" data-target="nuestra-huella">Nuestra huella</button></li>
+                        <li><button type="button" data-target="gracias">Gracias</button></li>
+                    </ul>
                 </div>
-                <ul class="wheel-items" id="wheelItems"></ul>
+            </nav>
+
+        </div>
+    </section>
+
+    <section class="favoritas" id="tus-favoritas">
+        <div class="favoritas__sticky">
+
+            <p class="favoritas__watermark" aria-hidden="true">suscriptores</p>
+
+            <div class="favoritas__header">
+                <span class="favoritas__tag">Tus favoritas</span>
+                <h2 class="favoritas__titulo-main">Las historias que eligieron nuestros suscriptores</h2>
+            </div>
+
+            <div class="favoritas__track-wrap">
+                <ul class="favoritas__track">
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Enero</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/1-enero.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Alianza busca un pretexto para despedir a Trauco basado en el dicho de un tercero</h4>
+                        <p class="favorita__texto">Baldovino, asesor legal de la Safap, y el dilema legal que se avecina entre jugador y club.</p>
+                        <a href="https://elcomercio.pe/deporte-total/futbol-peruano/alianza-lima-busca-un-pretexto-para-despedir-a-miguel-trauco-basado-en-el-dicho-de-un-tercero-jhonny-baldovino-asesor-legal-de-la-safap-y-el-dilema-legal-que-se-avecina-entre-jugador-y-club-tlcnota-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Febrero</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/2-febrero.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Requisa muestra cómo viven los expresidentes presos en el penal de Barbadillo</h4>
+                        <p class="favorita__texto">Pedro Castillo cuenta con televisor, radio, una máquina para hacer ejercicios, entre otros enseres.</p>
+                        <a href="https://elcomercio.pe/politica/justicia/carcel-dorada-requisa-muestra-como-viven-los-expresidentes-presos-en-el-penal-de-barbadillo-pedro-castillo-alejandro-toledo-ollanta-humala-martin-vizcarra-tlcnota-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Marzo</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/3-marzo.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Hernando De Soto: “Si llama César Acuña para felicitarme y han quedado sus ministros es porque está ahí adentro”</h4>
+                        <p class="favorita__texto">También afirmó que él no iba a ser “‘mascarón de proa’ para que detrás entrara todo el Arca de Noé” en un Gabinete.</p>
+                        <a href="https://elcomercio.pe/politica/entrevista-hernando-de-soto-si-llama-cesar-acuna-para-felicitarme-y-han-quedado-sus-ministros-es-porque-esta-ahi-adentro-tlc-nota-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Abril</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/4-abril.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Congreso 2026-2031: ¿Quiénes son los más votados para el Senado y la Cámara de Diputados? | Ranking</h4>
+                        <p class="favorita__texto">El conteo oficial de la ONPE arroja candidatos con curules aseguradas en Senado nacional y en diputados por Lima.</p>
+                        <a href="http://elcomercio.pe/politica/congreso/congreso-2026-2031-quienes-son-los-mas-votados-para-el-senado-y-la-camara-de-diputados-ranking-elecciones-2026-onpe-jne-ranking-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Mayo</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/5-mayo.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Roberto Burneo: “Corvetto nos mintió no solo a nosotros, sino a todo el mundo, al decir que todo estaba garantizado”</h4>
+                        <p class="favorita__texto">El titular del Jurado Nacional de Elecciones conversa con El Comercio. Comenta qué pasó el 12 de abril y por qué son inviables las elecciones complementarias. </p>
+                        <a href="https://elcomercio.pe/politica/roberto-burneo-corvetto-nos-mintio-no-solo-a-nosotros-sino-a-todo-el-mundo-al-decir-que-todo-estaba-garantizado-elecciones-generales-2026-12-de-abril-jne-onpe-piero-corvetto-noticia/"  target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Junio</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/6-junio.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Fin del Mundo, el restaurante en Lima creado por el hijo de un veterano de Malvinas</h4>
+                        <p class="favorita__texto">Alejandro Guerra recuerda las enseñanzas de su padre, veterano de la Guerra de las Malvinas.</p>
+                        <a href="https://elcomercio.pe/somos/tendencias/fin-del-mundo-el-restaurante-en-lima-creado-por-el-hijo-de-un-veterano-de-malvinas-que-rinde-tributo-a-su-padre-a-traves-del-asado-patagonico-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Julio</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/7-julio.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Equipo de transferencia de Keiko Fujimori detecta irregularidades en gestión de Balcázar: medicamentos vencidos, kits escolares sin entregar y designaciones exprés</h4>
+                        <p class="favorita__texto">El grupo de transición encabezado por Marco Vinelli entregará este sábado 25 de julio a la presidenta electa, Keiko Fujimori.</p>
+                        <a href="https://elcomercio.pe/politica/equipo-de-transferencia-de-keiko-detecta-irregularidades-en-gestion-de-balcazar-medicamentos-vencidos-kits-escolares-sin-entregar-y-designaciones-expres-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Agosto</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/8-agosto.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Gremio de transporte interprovincial se pronuncia contra FlixBus, la app alemana conocida como “el Uber de los buses”</h4>
+                        <p class="favorita__texto">El MTC rechazó la solicitud de la empresa para operar en el país. Mientras el gremio cuestiona su modelo de negocio, FlixBus sostiene que cumple la legislación vigente.</p>
+                        <a href="https://elcomercio.pe/lima/gremio-de-transporte-interprovincial-se-pronuncia-contra-flixbus-la-app-alemana-conocida-como-el-uber-de-los-buses-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Setiembre</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/9-setiembre.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Juan Sheput: “Estoy dentro de aquellos que pide la salida de Arriola, no voy a retroceder en mi posición” | Entrevista</h4>
+                        <p class="favorita__texto">El ministro de Trabajo también detalló que buscarán unificar a un solo feriados los descansos en conmemoración a las Fuerzas Armadas.</p>
+                        <a href="https://elcomercio.pe/politica/gobierno/juan-sheput-estoy-dentro-de-aquellos-que-pide-la-salida-de-arriola-no-voy-a-retroceder-en-mi-posicion-entrevista-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Octubre</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/10-octubre.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Rafael López Aliaga “He coordinado de manera informal con Reggiardo para que nos permita trabajar”</h4>
+                        <p class="favorita__texto">Se pronunció sobre la posibilidad de asumir la Alcaldía de Lima y las acciones que adoptaría desde el sillón municipal.</p>
+                        <a href="https://elcomercio.pe/politica/rafael-lopez-aliaga-he-coordinado-de-manera-informal-con-reggiardo-para-que-nos-permita-trabajar-entrevista-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Noviembre</h3>
+                        <div class="favorita__img-wrap">
+                            <img src="./img/tus-favoritas/11-noviembre.jpg" alt="" class="favorita__img">
+                        </div>
+                        <h4 class="favorita__titulo">Gian Marco Zignago, músico peruano: “Yo no tengo absolutamente nada que ver con las carreras de mis hijos”</h4>
+                        <p class="favorita__texto">Con “Bajo la manga”, Gian Marco incursiona en la salsa sin perder la esencia del cantautor que ha marcado varias generaciones.</p>
+                        <a href="https://elcomercio.pe/somos/historias/gian-marco-zignago-musico-peruano-yo-no-tengo-absolutamente-nada-que-ver-con-las-carreras-de-mis-hijos-noticia/" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                    <li class="favorita">
+                        <div class="favorita__circle"></div>
+                        <h3 class="favorita__mes">Diciembre</h3>
+                        <div class="favorita__img-wrap favorita__img-wrap--placeholder">
+                            <span class="favorita__img-placeholder-text">Imagen pendiente</span>
+                        </div>
+                        <h4 class="favorita__titulo">Título de la nota de diciembre</h4>
+                        <p class="favorita__texto">Baldovino, asesor legal de la Safap, y el dilema legal que se avecina entre jugador y club</p>
+                        <a href="#" target="_blank" class="favorita__btn">Ver nota</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Cortador: esta sección NO es la temática "Dale play" del menú, solo es un separador con el video del director -->
+    <section class="director" id="cortador-director">
+        <div class="director__inner">
+
+            <div class="director__video-wrap">
+                <video class="director__video" poster="./img/cover-video-juan-aurelio.jpg" muted loop playsinline preload="metadata">
+                    <source src="./video/video-juan-aurelio.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="director__btn" aria-label="Reproducir o pausar video">
+                    <span class="director__btn-triangle"></span>
+                    <span class="director__btn-pause">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+                <button type="button" class="director__mute-btn is-muted" aria-label="Activar sonido">
+                    <svg class="director__icon-sound" viewBox="0 0 24 24" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9.5V14.5H7L12 19V5L7 9.5H3Z" fill="#fff"/>
+                        <path d="M16 8.5C17 9.5 17.5 10.7 17.5 12C17.5 13.3 17 14.5 16 15.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M18.5 6C20.2 7.7 21 9.8 21 12C21 14.2 20.2 16.3 18.5 18" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="director__icon-mute" viewBox="0 0 24 24" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9.5V14.5H7L12 19V5L7 9.5H3Z" fill="#fff"/>
+                        <path d="M16 9.5L21 14.5M21 9.5L16 14.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="director__content">
+                <p class="director__eyebrow">Una mirada al 2026</p>
+                <blockquote class="director__quote">“Lorem ipsum dolor sit amet consectetur adipiscing elit, lectus vel fermentum volutpat felis suscipit, rutrum purus sed viverra fringilla habitasse”.</blockquote>
+                <hr class="director__divider">
+                <p class="director__nombre">Juan Aurelio Arévalo<br>Miró Quesada</p>
+                <p class="director__cargo">Director de El Comercio</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="conversa" id="dale-play">
+
+        <div class="conversa__intro">
+            <p class="conversa__watermark" aria-hidden="true">EN VIVO</p>
+            <span class="conversa__tag">Dale play</span>
+            <h2 class="conversa__titulo">El periodismo también se conversa</h2>
+        </div>
+
+        <div class="conversa__body">
+            <div class="conversa__content">
+                <div class="conversa__texto">
+                    <p class="conversa__texto-parrafo">Este 2026 apostamos por el streaming con programas que informan y analizan día a día la política y la coyuntura nacional, acercando a nuestro público a sus principales actores. Además, cubrimos grandes eventos para el país, como las elecciones generales y municipales y la visita del papa.</p>
+                </div>
+
+                <div class="conversa__datos">
+                    <div class="conversa__dato">
+                        <div class="conversa__dato-top">
+                            <span class="conversa__dato-numero">2do</span>
+                            <span class="conversa__dato-texto">Canal de<br>noticias</span>
+                        </div>
+                        <p class="conversa__dato-fuente">en YouTube /Perú /Agosto 2026</p>
+                    </div>
+                    <div class="conversa__dato">
+                        <div class="conversa__dato-top">
+                            <span class="conversa__dato-numero">25.7</span>
+                            <span class="conversa__dato-texto">millones<br>de vistas</span>
+                        </div>
+                        <p class="conversa__dato-fuente">en YouTube</p>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
 
-    <section class="section" id="seccion-12-meses">
-        <h2>12 meses</h2>
-        <p>Un recorrido mes a mes por lo más relevante del año.</p>
+        <img src="./img/dale-play/icon-selecciona.png" alt="Selecciona un elemento" class="conversa__hint">
+
+        <div class="conversa__track-section">
+            <div class="conversa__track-sticky">
+                <div class="conversa__track-wrap">
+            <ul class="conversa__track">
+
+                <li class="conversa__item" data-conversa-item="1">
+                    <div class="conversa__video-wrap">
+                        <video class="conversa__video" poster="./img/dale-play/cover-siempre-a-las-ocho.jpg" muted loop playsinline preload="metadata">
+                            <source src="./video/dale-play/siempre-a-las-ocho.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <a href="https://www.youtube.com/playlist?list=PLITVo0xuruo7ZssHLjJojKdsp3dMlZjbV" target="_blank">
+                                <img src="./img/dale-play/logo-siempre-a-las-ocho.png" alt="Siempre a las ocho" class="conversa__logo">
+                            </a>
+                        </div>
+                        <div class="conversa__horario">
+                            <p>Lunes a viernes<br>8 AM a 9:30 PM</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="conversa__item" data-conversa-item="2">
+                    <div class="conversa__video-wrap">
+                        <video class="conversa__video" poster="./img/dale-play/cover-tenemos-que-hablar.jpg" muted loop playsinline preload="metadata">
+                            <source src="./video/dale-play/tenemos-que-hablar.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <a href="https://www.youtube.com/playlist?list=PLITVo0xuruo44tCviHkSzNBbEy4NBClru" target="_blank">
+                                <img src="./img/dale-play/logo-tenemos-que-hablar.png" alt="Tenemos que hablar" class="conversa__logo">
+                            </a>
+                        </div>
+                        <div class="conversa__horario">
+                            <p>Lunes a viernes<br>9:30 a 11 AM</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="conversa__item" data-conversa-item="3">
+                    <div class="conversa__video-wrap">
+                        <video class="conversa__video" poster="./img/dale-play/cover-asi-funciona-el-poder.jpg" muted loop playsinline preload="metadata">
+                            <!-- Video pendiente: agregar <source src="..."> cuando esté disponible -->
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <!-- Logo pendiente: este programa aún no tiene logotipo propio -->
+                            <span class="conversa__item-titulo">Así funciona<br>el poder</span>
+                        </div>
+                        <div class="conversa__horario">
+                            <p>Lunes a miércoles<br>11 AM a 12:00 PM</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="conversa__item" data-conversa-item="4">
+                    <div class="conversa__video-wrap">
+                        <!-- Cover pendiente: aún no hay foto de portada para este programa -->
+                        <video class="conversa__video" poster="./img/dale-play/cover-cuestion-de-fondo.jpg" muted loop playsinline preload="metadata">
+                            <source src="./video/dale-play/cuestion-de-fondo.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <a href="https://www.youtube.com/watch?v=9Up_iGJUFNk&list=PLNqMh71x0Cy8" target="_blank">
+                                <!-- Logo pendiente: este programa aún no tiene logotipo propio -->
+                                <span class="conversa__item-titulo">Cuestión<br>de fondo</span>
+                            </a>                            
+                        </div>
+                        <div class="conversa__horario">
+                            <p>Martes a jueves<br>11 AM a 12:00 PM</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="conversa__item" data-conversa-item="5">
+                    <div class="conversa__video-wrap">
+                        <video class="conversa__video" poster="./img/dale-play/cover-fenomeno-el-nino.jpg" muted loop playsinline preload="metadata">
+                            <source src="./video/dale-play/fenomeno-del-nino.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <a href="https://www.youtube.com/watch?v=XMAyNuUHsiY" target="_blank">
+                                <img src="./img/dale-play/logo-fenomeno-del-nino.png" alt="Al día con el Fenómeno El Niño" class="conversa__logo">
+                            </a>
+                        </div>
+                        <div class="conversa__horario">
+                            <p>Lunes a viernes<br>12 PM a 1:00 PM</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="conversa__item" data-conversa-item="6">
+                    <div class="conversa__video-wrap">
+                        <video class="conversa__video" poster="./img/dale-play/cover-pasa-en-la-calle.jpg" muted loop playsinline preload="metadata">
+                            <source src="./video/dale-play/pasa-en-la-calle.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <a href="https://www.youtube.com/watch?v=XJy0oiqhRz8&list=PLITVo0xuruo4pluKKWyDrbJJVGjSIbgZu" target="_blank">
+                                <img src="./img/dale-play/logo-pasa-en-la-calle.png" alt="Pasa en la calle" class="conversa__logo">
+                            </a>                            
+                        </div>
+                        <div class="conversa__horario">
+                            <p>Jueves<br>5 PM</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="conversa__item" data-conversa-item="7">
+                    <div class="conversa__video-wrap">
+                        <video class="conversa__video" poster="./img/dale-play/cover-cuenta-la-historia.jpg" muted loop playsinline preload="metadata">
+                            <source src="./video/dale-play/cuenta-la-historia.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <a href="https://www.youtube.com/watch?v=CnuLXsrkO0Y" target="_blank">
+                                <img src="./img/dale-play/logo-cuenta-la-historia.png" alt="Cuenta la historia con Gonzalo Torres" class="conversa__logo">
+                            </a>
+                        </div>
+                        <div class="conversa__horario">
+                            <p>Viernes<br>6 PM</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="conversa__item" data-conversa-item="8">
+                    <div class="conversa__video-wrap">
+                        <video class="conversa__video" poster="./img/dale-play/cover-versus.jpg" muted loop playsinline preload="metadata">
+                            <source src="./video/dale-play/versus.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
+                            <span class="conversa__play-triangle"></span>
+                            <span class="conversa__play-pause">
+                                <span></span>
+                                <span></span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="conversa__card">
+                        <div class="conversa__logo-wrap">
+                            <a href="https://www.youtube.com/playlist?list=PLITVo0xuruo5oQ7Ch5urjK-DjCbyhRdHW" target="_blank">
+                                <img src="./img/dale-play/logo-versus.png" alt="VerSus" class="conversa__logo">
+                            </a>                            
+                        </div>
+                        <div class="conversa__horario">
+                            <p style="color: #111111;">De lunes a viernes<br>8 AM a 9:30 PM</p>
+                        </div>
+                    </div>
+                </li>
+
+            </ul>
+                </div>
+            </div>
+        </div>
+
     </section>
 
-    <section class="section" id="seccion-nn">
-        <h2>NN</h2>
-        <p>Contenido de la sección NN.</p>
+    <section class="momentos" id="en-imagenes">
+        <div class="momentos__intro">
+            <div class="momentos__stat">
+                <span class="momentos__stat-top">Más de</span>
+                <div class="momentos__stat-row">
+                    <span class="momentos__stat-number"><span class="momentos__stat-counter" data-target="106">0</span> mil</span>
+                    <span class="momentos__stat-label">Suscripciones<br>totales</span>
+                </div>
+            </div>
+
+            <div class="momentos__header">
+                <p class="momentos__watermark" aria-hidden="true">MEMORIA</p>
+                <span class="momentos__tag">En imágenes</span>
+                <h2 class="momentos__titulo"><span class="momentos__numero">12</span> momentos<br>para no olvidar</h2>
+            </div>
+        </div>
+
+        <div class="momentos__gallery">
+            <div class="momentos__gallery-sticky">
+
+                <div class="momentos__toggle" role="group" aria-label="Elegir región">
+                    <button type="button" class="momentos__toggle-btn is-active" data-region="peru">
+                        <img src="./img/12-momentos/icon-peru.png" alt="">
+                        <span>Perú</span>
+                    </button>
+                    <span class="momentos__toggle-switch" aria-hidden="true"><span class="momentos__toggle-knob"></span></span>
+                    <button type="button" class="momentos__toggle-btn" data-region="mundo">
+                        <span>Mundo</span>
+                        <img src="./img/12-momentos/icon-mundo.png" alt="">
+                    </button>
+                </div>
+
+                <div class="momentos__stage" data-region="peru">
+                <div class="momentos__slide" data-region="peru" data-index="0">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/1-enero.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Enero</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de enero:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Violeta Ayasta</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="1">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/2-febrero.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Febrero</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de febrero:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Fernando Sangama</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="2">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/3-marzo.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Marzo</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de marzo:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: César Campos</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="3">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/4-abril.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Abril</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de abril:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Julio Reaño</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="4">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/5-mayo.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Mayo</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de mayo:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Antonio Melgarejo</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="5">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/6-junio.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Junio</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de junio:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Fernando Sangama</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="6">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/7-julio.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Julio</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de julio:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: César Campos</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="7">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/8-agosto.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Agosto</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de agosto:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Julio Reaño</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="8">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/9-setiembre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Setiembre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de setiembre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Violeta Ayasta</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="9">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/10-octubre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Octubre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de octubre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Julio Reaño</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="10">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/11-noviembre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Noviembre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de noviembre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Antonio Melgarejo</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="peru" data-index="11">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/peru/12-diciembre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Diciembre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de diciembre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: Antonio Melgarejo</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="momentos__slide" data-region="mundo" data-index="0">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/1-enero.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Enero</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de enero:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AFP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="1">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/2-febrero.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Febrero</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de febrero:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AFP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="2">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/3-marzo.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Marzo</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de marzo:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="3">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/4-abril.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Abril</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de abril:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AFP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="4">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/5-mayo.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Mayo</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de mayo:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AFP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="5">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/6-junio.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Junio</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de junio:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="6">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/7-julio.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Julio</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de julio:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AFP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="7">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/8-agosto.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Agosto</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de agosto:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AFP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="8">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/9-setiembre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Setiembre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de setiembre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: GettyImages</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="9">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/10-octubre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Octubre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de octubre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: GettyImages</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="10">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/11-noviembre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Noviembre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de noviembre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: AFP</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="momentos__slide" data-region="mundo" data-index="11">
+                    <div class="momentos__slide-img-wrap">
+                        <img src="./img/12-momentos/mundo/12-diciembre.jpg" alt="" class="momentos__slide-img">
+                    </div>
+                    <div class="momentos__slide-fade" aria-hidden="true"></div>
+                    <div class="momentos__slide-caption">
+                        <h3 class="momentos__slide-mes">Diciembre</h3>
+                        <div class="momentos__slide-card">
+                            <p class="momentos__slide-texto"><strong>01 de diciembre:</strong> 260 caracteres at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravida vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum. <strong>FOTO: GettyImages</strong></p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="titular" id="mas-alla-del-titular">
+        <div class="titular__intro">
+            <p class="titular__watermark" aria-hidden="true">INNOVACIÓN</p>
+
+            <span class="titular__tag">Más allá del titular</span>
+            <h2 class="titular__headline">No todas las historias<br>se cuentan igual</h2>
+
+            <div class="titular__hint">
+                <img src="./img/icon-deslizar.png" alt="">
+                <span>Desliza y selecciona un tema</span>
+            </div>
+
+            <div class="titular__tabs" role="tablist" aria-label="Fuentes de Más allá del titular">
+                <button type="button" class="titular__tab" data-tab="ecdata" role="tab" aria-selected="false">
+                    <img src="./img/mas-alla-del-titular/nuevas-narrativas/logo-ecdata-inactivo.png" alt="ECData" class="titular__tab-logo titular__tab-logo--inactivo">
+                    <img src="./img/mas-alla-del-titular/nuevas-narrativas/logo-ecdata-activo.png" alt="ECData" class="titular__tab-logo titular__tab-logo--activo">
+                </button>
+                <button type="button" class="titular__tab is-active" data-tab="nuevas-narrativas" role="tab" aria-selected="true">
+                    <img src="./img/mas-alla-del-titular/nuevas-narrativas/logo-nuevas-narrativas-inactivo.png" alt="Nuevas Narrativas" class="titular__tab-logo titular__tab-logo--inactivo">
+                    <img src="./img/mas-alla-del-titular/nuevas-narrativas/logo-nuevas-narrativas-activo.png" alt="Nuevas Narrativas" class="titular__tab-logo titular__tab-logo--activo">
+                </button>
+                <button type="button" class="titular__tab" data-tab="laboratorio-universitario" role="tab" aria-selected="false">
+                    <img src="./img/mas-alla-del-titular/nuevas-narrativas/logo-laboratorio-inactivo.png" alt="Laboratorio Universitario" class="titular__tab-logo titular__tab-logo--inactivo">
+                    <img src="./img/mas-alla-del-titular/nuevas-narrativas/logo-laboratorio-activo.png" alt="Laboratorio Universitario" class="titular__tab-logo titular__tab-logo--activo">
+                </button>
+            </div>
+        </div>
+
+        <div class="titular__panels">
+
+            <div class="titular__panel" data-panel="ecdata">
+
+                <div class="titular__track-section">
+                    <div class="titular__track-sticky">
+                        <div class="titular__track-wrap">
+                            <ul class="titular__track">
+
+                                <li class="titular__track-intro">
+                                    <!-- Texto pendiente: subtítulo de introducción de ECData -->
+                                    <h3 class="titular__panel-subtitulo">Del dato bruto<br>a la noticia</h3>
+                                    <div class="titular__panel-media">
+                                        <img src="./img/mas-alla-del-titular/ecdata/bg-sketch.jpg" alt="" class="titular__panel-media-img">
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="1">
+                                    <div class="aprendizaje__media aprendizaje__media--video">
+                                        <video class="aprendizaje__video" muted loop playsinline preload="metadata">
+                                            <!-- Video pendiente: agregar <source src="..."> (y poster) cuando esté disponible -->
+                                        </video>
+                                        <button type="button" class="aprendizaje__play-btn" aria-label="Reproducir o pausar video">
+                                            <span class="aprendizaje__play-triangle"></span>
+                                            <span class="aprendizaje__play-pause">
+                                                <span></span>
+                                                <span></span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">Aprendizaje 1</span>
+                                        <h4 class="aprendizaje__titulo">Más que historias<br>herramientas</h4>
+                                        <p class="aprendizaje__texto">En un mundo cada vez más digital, ya no basta con informar: la interacción es fundamental. Entendimos que una nota se lee una vez, mientras que una herramienta se consulta siempre. Así, comparadores y buscadores convirtieron datos al servicio del lector.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">6</span>
+                                            <span class="aprendizaje__dato-texto">Herramientas</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Lanzadas en 2026.</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="2">
+                                    <div class="aprendizaje__media">
+                                        <img src="./img/mas-alla-del-titular/ecdata/bg-aprendizaje-1.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">Aprendizaje 2</span>
+                                        <h4 class="aprendizaje__titulo">De la sospecha<br>a la evidencia</h4>
+                                        <p class="aprendizaje__texto">Tras la jornada extraordinaria del 13 de abril, el público especulaba sobre quién se había beneficiado. Usamos métodos estadísticos para medirlo distrito por distrito. El periodismo no repite la conversación pública: la pone a prueba con evidencia.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">187</span>
+                                            <span class="aprendizaje__dato-texto">Mesas<br>analizadas</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Acta por acta</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="3">
+                                    <div class="aprendizaje__media">
+                                        <img src="./img/mas-alla-del-titular/ecdata/bg-aprendizaje-2.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">Aprendizaje 3</span>
+                                        <h4 class="aprendizaje__titulo">Automatizar<br>para reportear</h4>
+                                        <p class="aprendizaje__texto">En el mensaje presidencial y el debate, cada afirmación verificada se cargaba sola al especial mediante código. Automatizar la parte mecánica liberó al equipo para lo que importa: contrastar con datos y especialistas mientras el lector aún escuchaba.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">18</span>
+                                            <span class="aprendizaje__dato-texto">Afirmaciones</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Verificadas en vivo</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje aprendizaje--cierre">
+                                    <div class="aprendizaje__media">
+                                        <img src="./img/mas-alla-del-titular/ecdata/bg-aprendizaje-3.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="titular__panel is-active" data-panel="nuevas-narrativas">
+
+                <div class="titular__track-section">
+                    <div class="titular__track-sticky">
+                        <div class="titular__track-wrap">
+                            <ul class="titular__track">
+
+                                <li class="titular__track-intro">
+                                    <h3 class="titular__panel-subtitulo">Repensamos cómo<br>hacemos periodismo</h3>
+                                    <div class="titular__panel-media">
+                                        <img src="./img/mas-alla-del-titular/nuevas-narrativas/bg-sketch-nn.jpg" alt="" class="titular__panel-media-img">
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="1">
+                                    <div class="aprendizaje__media aprendizaje__media--video">
+                                        <video class="aprendizaje__video" muted loop playsinline preload="metadata">
+                                            <!-- Video pendiente: agregar <source src="..."> (y poster) cuando esté disponible -->
+                                        </video>
+                                        <button type="button" class="aprendizaje__play-btn" aria-label="Reproducir o pausar video">
+                                            <span class="aprendizaje__play-triangle"></span>
+                                            <span class="aprendizaje__play-pause">
+                                                <span></span>
+                                                <span></span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">Más allá de las cifras</span>
+                                        <h4 class="aprendizaje__titulo">Los datos no<br>cuentan toda la historia</h4>
+                                        <p class="aprendizaje__texto">Analizar cientos de canciones de BTS nos permitió descubrir patrones musicales, pero entender el universo de sus fans nos ayudó a darles sentido. El verdadero valor de los datos está en interpretarlos desde su contexto y convertirlos en una experiencia significativa para la audiencia.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">786</span>
+                                            <span class="aprendizaje__dato-texto">canciones<br>analizadas</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Tras la huella musical de BTS</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="2">
+                                    <div class="aprendizaje__media">
+                                        <img src="./img/mas-alla-del-titular/nuevas-narrativas/bg-aprendizaje-1.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">CONEXIÓN CON LA AUDIENCIA</span>
+                                        <h4 class="aprendizaje__titulo">La innovación también tiene sentido del humor</h4>
+                                        <p class="aprendizaje__texto">Estudiamos los patrones del humor de Melcochita para recrear, con inteligencia artificial, una de sus expresiones más populares: las chapas. Aprendimos que la tecnología puede acercarnos a las personas cuando parte de códigos culturales que reconocen como propios.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">90</span>
+                                            <span class="aprendizaje__dato-texto">Años de <br>Melcochita</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Una celebración de su legado.</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="3">
+                                    <div class="aprendizaje__media">
+                                        <img src="./img/mas-alla-del-titular/nuevas-narrativas/bg-aprendizaje-2.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">ROMPER CON LO CONVENCIONAL</span>
+                                        <h4 class="aprendizaje__titulo">¿Y si contamos la historia al revés?</h4>
+                                        <p class="aprendizaje__texto">En Salud en espera partimos de un escenario utópico: un sistema de salud que funciona como debería. El contraste con la realidad peruana nos permitió abordar una problemática compleja desde una perspectiva inesperada. A veces, contar mejor una historia exige replantear su punto de partida.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">+2</span>
+                                            <span class="aprendizaje__dato-texto">Mil <br>visualizaciones</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Una nueva mirada a la salud pública.</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje aprendizaje--cierre">
+                                    <div class="aprendizaje__media">
+                                        <img src="./img/mas-alla-del-titular/nuevas-narrativas/bg-aprendizaje-3.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="titular__panel" data-panel="laboratorio-universitario">
+
+                <div class="titular__track-section">
+                    <div class="titular__track-sticky">
+                        <div class="titular__track-wrap">
+                            <ul class="titular__track">
+
+                                <li class="titular__track-intro">
+                                    <h3 class="titular__panel-subtitulo">Los jóvenes universitarios<br>nos abren el camino</h3>
+                                    <div class="titular__panel-media">
+                                        <img src="./img/mas-alla-del-titular/laboratorio/bg-sketch.jpg" alt="" class="titular__panel-media-img">
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="1">
+                                    <div class="aprendizaje__media aprendizaje__media--video">
+                                        <video class="aprendizaje__video" muted loop playsinline preload="metadata">
+                                            <!-- Video pendiente: agregar <source src="..."> (y poster) cuando esté disponible -->
+                                        </video>
+                                        <button type="button" class="aprendizaje__play-btn" aria-label="Reproducir o pausar video">
+                                            <span class="aprendizaje__play-triangle"></span>
+                                            <span class="aprendizaje__play-pause">
+                                                <span></span>
+                                                <span></span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <!-- Texto de relleno (lorem ipsum): pendiente de reemplazo por el contenido real -->
+                                        <span class="aprendizaje__label">Aprendizaje 1</span>
+                                        <h4 class="aprendizaje__titulo">Limsum por<br>Larsidmod</h4>
+                                        <p class="aprendizaje__texto"><strong>300 caracteres</strong> ipsum dolor sit amet consectetur adipiscing elit tincidunt lacus consectetur adipiscing Lorem ipsum dolor sit amet consectetur adipiscing elit, lectus vel fermentum volutpat felis suscipit, rutrum purus sed viverra fringilla habitasse.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">25</span>
+                                            <span class="aprendizaje__dato-texto">Dato es<br>necesario</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Lorem ipsum dolor sit amet</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="2">
+                                    <div class="aprendizaje__media">
+                                        <!-- Foto de aprendizaje repetida de momento: pendiente de reemplazo -->
+                                        <img src="./img/mas-alla-del-titular/laboratorio/bg-aprendizaje-1.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">Aprendizaje 2</span>
+                                        <h4 class="aprendizaje__titulo">Limsum por<br>Larsidmod</h4>
+                                        <p class="aprendizaje__texto"><strong>300 caracteres</strong> ipsum dolor sit amet consectetur adipiscing elit tincidunt lacus consectetur adipiscing Lorem ipsum dolor sit amet consectetur adipiscing elit, lectus vel fermentum volutpat felis suscipit, rutrum purus sed viverra fringilla habitasse.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">25</span>
+                                            <span class="aprendizaje__dato-texto">Dato es<br>necesario</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Lorem ipsum dolor sit amet</p>
+                                    </div>
+                                </li>
+
+                                <li class="aprendizaje" data-aprendizaje="3">
+                                    <div class="aprendizaje__media">
+                                        <!-- Foto de aprendizaje repetida de momento: pendiente de reemplazo -->
+                                        <img src="./img/mas-alla-del-titular/laboratorio/bg-aprendizaje-1.jpg" alt="" class="aprendizaje__img">
+                                    </div>
+                                    <div class="aprendizaje__content">
+                                        <span class="aprendizaje__label">Aprendizaje 3</span>
+                                        <h4 class="aprendizaje__titulo">Limsum por<br>Larsidmod</h4>
+                                        <p class="aprendizaje__texto"><strong>300 caracteres</strong> ipsum dolor sit amet consectetur adipiscing elit tincidunt lacus consectetur adipiscing Lorem ipsum dolor sit amet consectetur adipiscing elit, lectus vel fermentum volutpat felis suscipit, rutrum purus sed viverra fringilla habitasse.</p>
+                                        <div class="aprendizaje__dato">
+                                            <span class="aprendizaje__dato-numero">25</span>
+                                            <span class="aprendizaje__dato-texto">Dato es<br>necesario</span>
+                                        </div>
+                                        <p class="aprendizaje__dato-fuente">Lorem ipsum dolor sit amet</p>
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <section class="adn" id="nuestro-adn">
+
+        <div class="adn__intro">
+            <p class="adn__watermark" aria-hidden="true">EQUIPO</p>
+            <span class="adn__tag">Nuestro ADN</span>
+            <h2 class="adn__titulo">Profesionales con<br>propósito</h2>
+        </div>
+
+        <div class="adn__stat">
+            <span class="adn__stat-label">Somos</span>
+            <span class="adn__stat-counter" data-target="121">0</span>
+        </div>
+
+         <div class="adn__texto">
+            <p class="adn__texto-lead"><strong>300 caracteres</strong> ipsum dolor sit amet consectetur adipiscing elit tincidunt lacus</p>
+            <p class="adn__texto-parrafo">Lorem ipsum dolor sit amet consectetur adipiscing elit, lectus vel fermentum volutpat felis suscipit, rutrum purus sed viverra fringilla habitasse.</p>
+            <p class="adn__texto-parrafo">Ullamcorper at leo in malesuada augue velit tempus vitae, nisi lectus sapien semper platea lacinia massa, est faucibus suscipit quam consequat gravel vel. Eros vel ultricies molestie tempor pellentesque morbi laoreet urna, parturient diam ante arcu et bibendum.</p>
+        </div>
+
+        <p class="adn__photo-credit">Foto: AP</p>
+
+        <div class="adn__photo-section">
+            <div class="adn__photo-sticky">
+                <img src="./img/nuestro-adn/bg-nuestro-adn.jpg" alt="" class="adn__photo-img">
+
+                <div class="adn__blocks">
+
+                    <div class="adn__block adn__block--split" data-adn-block="0">
+                        <div class="adn__block-col">
+                            <span class="adn__block-number">42</span>
+                            <span class="adn__block-label">mujeres</span>
+                        </div>
+                        <span class="adn__block-divider" aria-hidden="true"></span>
+                        <div class="adn__block-col">
+                            <span class="adn__block-number">79</span>
+                            <span class="adn__block-label">hombres</span>
+                        </div>
+                    </div>
+
+                    <div class="adn__block" data-adn-block="1">
+                        <span class="adn__block-number">57</span>
+                        <span class="adn__block-label">Mayores de<br>40 años</span>
+                    </div>
+
+                    <div class="adn__block" data-adn-block="2">
+                        <span class="adn__block-pre">El que tiene más años<br>en El Comercio tiene</span>
+                        <span class="adn__block-number">32</span>
+                        <span class="adn__block-label">años trabajando</span>
+                    </div>
+
+                    <div class="adn__block" data-adn-block="3">
+                        <span class="adn__block-pre">El más joven tiene</span>
+                        <span class="adn__block-number">23</span>
+                        <span class="adn__block-label">años</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+       
+
     </section>
 
-    <section class="section" id="seccion-suscriptores">
-        <h2>Suscriptores</h2>
-        <p>Lo que dejaron nuestros suscriptores este año.</p>
+    <section class="sociales" id="sociales">
+
+        <div class="sociales__intro">
+            <p class="sociales__watermark" aria-hidden="true">REDES</p>
+            <span class="sociales__tag">Sociales</span>
+            <h2 class="sociales__titulo">Más seguidores</h2>
+        </div>
+
+        <img src="./img/dale-play/icon-selecciona.png" alt="Selecciona un elemento" class="sociales__hint">
+
+        <div class="sociales__grid">
+
+            <div class="sociales__card">
+                <span class="sociales__nombre">Tiktok</span>
+                <img src="./img/sociales/logo-tiktok.png" alt="TikTok" class="sociales__logo">
+                <span class="sociales__numero" data-target="4410.202">0</span>
+            </div>
+
+            <div class="sociales__card">
+                <span class="sociales__nombre">YouTube</span>
+                <img src="./img/sociales/logo-youtube.png" alt="YouTube" class="sociales__logo">
+                <span class="sociales__numero" data-target="1710.035">0</span>
+            </div>
+
+            <div class="sociales__card">
+                <span class="sociales__nombre">Facebook</span>
+                <img src="./img/sociales/logo-facebook.png" alt="Facebook" class="sociales__logo">
+                <span class="sociales__numero" data-target="5792.684">0</span>
+            </div>
+
+            <div class="sociales__card">
+                <span class="sociales__nombre">Instagram</span>
+                <img src="./img/sociales/logo-instagram.png" alt="Instagram" class="sociales__logo">
+                <span class="sociales__numero" data-target="1752.816">0</span>
+            </div>
+
+            <div class="sociales__card">
+                <span class="sociales__nombre">X (Twitter)</span>
+                <img src="./img/sociales/logo-x.png" alt="X (Twitter)" class="sociales__logo">
+                <span class="sociales__numero" data-target="1427.568">0</span>
+            </div>
+
+            <div class="sociales__card">
+                <span class="sociales__nombre">LinkedIn</span>
+                <img src="./img/sociales/logo-linkedin.png" alt="LinkedIn" class="sociales__logo">
+                <span class="sociales__numero" data-target="33.348">0</span>
+            </div>
+
+        </div>
+
     </section>
 
-    <section class="section" id="seccion-se">
-        <h2>SE</h2>
-        <p>Contenido de la sección SE.</p>
+    <section class="pasiones" id="pasiones-que-nos-unen">
+
+        <div class="pasiones__intro">
+            <p class="pasiones__watermark" aria-hidden="true">ELECCIÓN</p>
+            <span class="pasiones__tag">Pasiones que nos unen</span>
+            <h2 class="pasiones__titulo">Tu voz hace la diferencia</h2>
+        </div>
+
+        <img src="./img/dale-play/icon-selecciona.png" alt="Selecciona un elemento" class="pasiones__hint">
+
+        <div class="pasiones__wrap">
+
+            <div class="pasiones__tabs">
+                <button type="button" class="pasiones__tab" data-pasiones-tab="luces" style="--tab-bg: #f8ce3c; --tab-bg-active: #000; --tab-accent: #f7cd3b;">
+                    <img src="./img/pasiones-que-nos-unen/logo-premios-luces-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-luces-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-luces-activo.jpg" alt="Premios Luces" class="pasiones__tab-img">
+                </button>
+                <button type="button" class="pasiones__tab" data-pasiones-tab="somos" style="--tab-bg: #df0007; --tab-bg-active: #fff; --tab-accent: #df0007;">
+                    <img src="./img/pasiones-que-nos-unen/logo-premios-somos-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-somos-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-somos-activo.jpg" alt="Premios Somos" class="pasiones__tab-img">
+                </button>
+                <button type="button" class="pasiones__tab" data-pasiones-tab="dt" style="--tab-bg: #0a0a0a; --tab-bg-active: #fff; --tab-accent: #111;">
+                    <img src="./img/pasiones-que-nos-unen/logo-premios-dt-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-dt-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-dt-activo.jpg" alt="Premios DT" class="pasiones__tab-img">
+                </button>
+                <button type="button" class="pasiones__tab" data-pasiones-tab="dial" style="--tab-bg: #fff; --tab-bg-active: #fff; --tab-accent: #b9ddfd;">
+                    <img src="./img/pasiones-que-nos-unen/logo-dia-1.png" alt="Día1 Summit" class="pasiones__tab-img">
+                </button>
+
+                <div class="pasiones__tail" aria-hidden="true"></div>
+            </div>
+
+            <div class="pasiones__panels">
+
+                <div class="pasiones__panel" data-pasiones-panel="luces">
+                    <h3 class="pasiones__panel-titulo">Loremremrel lormemrer</h3>
+                    <div class="pasiones__panel-body">
+                        <div class="pasiones__media">
+                            <div class="pasiones__foto pasiones__foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                            <div class="pasiones__stat-top">
+                                <span class="pasiones__stat-numero">500</span>
+                                <span class="pasiones__stat-texto">Asistentes<br>en su tercera entrega</span>
+                            </div>
+                        </div>
+                        <div class="pasiones__texto">
+                            <p><strong>El Día1 Summit -organizado por el suplemento de economía y negocios de El Comercio en el marco de su aniversario-</strong> es un espacio clave de diálogo que reúne a decenas de CEO, líderes gremiales, analistas y autoridades para debatir sobre el futuro económico y político del Perú. El objetivo central de esta jornada es analizar cómo transformar el potencial del país en inversión, empleo y bienestar, abordando retos como la institucionalidad, la seguridad, la infraestructura y la disciplina fiscal. Tras congregar a cerca de 500 asistentes en su tercera entrega por los 22 años del suplemento, el evento celebrará su cuarta edición en mayo del 2027.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pasiones__panel" data-pasiones-panel="somos">
+                    <h3 class="pasiones__panel-titulo">Lorermer elomre lomre olomer</h3>
+                    <div class="pasiones__panel-body">
+                        <div class="pasiones__media">
+                            <div class="pasiones__foto pasiones__foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                            <div class="pasiones__stat-top">
+                                <span class="pasiones__stat-numero">500</span>
+                                <span class="pasiones__stat-texto">Asistentes<br>en su tercera entrega</span>
+                            </div>
+                        </div>
+                        <div class="pasiones__texto">
+                            <p><strong>El Día1 Summit -organizado por el suplemento de economía y negocios de El Comercio en el marco de su aniversario-</strong> es un espacio clave de diálogo que reúne a decenas de CEO, líderes gremiales, analistas y autoridades para debatir sobre el futuro económico y político del Perú. El objetivo central de esta jornada es analizar cómo transformar el potencial del país en inversión, empleo y bienestar, abordando retos como la institucionalidad, la seguridad, la infraestructura y la disciplina fiscal. Tras congregar a cerca de 500 asistentes en su tercera entrega por los 22 años del suplemento, el evento celebrará su cuarta edición en mayo del 2027.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pasiones__panel" data-pasiones-panel="dt">
+                    <h3 class="pasiones__panel-titulo">La pasión que nos une</h3>
+                    <div class="pasiones__panel-body">
+                        <div class="pasiones__media">
+                            <div class="pasiones__foto pasiones__foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                            <div class="pasiones__stat-top">
+                                <span class="pasiones__stat-numero">33</span>
+                                <span class="pasiones__stat-texto">Categorías<br>premiadas</span>
+                            </div>
+                        </div>
+                        <div class="pasiones__texto">
+                            <p>Este 2026 celebramos los 40 años de Deporte Total con una edición especial de los Premios DT. Una oportunidad para reconocer, junto a nuestros lectores, a quienes marcaron el año deportivo. Con 33 categorías que abarcan el fútbol, el polideportivo, los eventos y los podcasts deportivos, esta iniciativa pone en valor el talento, la perseverancia y las historias de superación. Tu voto no solo permite distinguir a los mejores de la temporada, sino también dar visibilidad a deportistas y disciplinas que merecen mayor reconocimiento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pasiones__panel" data-pasiones-panel="dial">
+                    <h3 class="pasiones__panel-titulo">Rumbo al 2027: así se consolida el Día1 Summit</h3>
+                    <div class="pasiones__panel-body">
+                        <div class="pasiones__media">
+                            <img src="./img/pasiones-que-nos-unen/foto-dia-1.jpg" alt="Panel del Día1 Summit" class="pasiones__foto">
+                            <div class="pasiones__stat-top">
+                                <span class="pasiones__stat-numero">500</span>
+                                <span class="pasiones__stat-texto">Asistentes<br>en su tercera entrega</span>
+                            </div>
+                        </div>
+                        <div class="pasiones__texto">
+                            <p><strong>El Día1 Summit -organizado por el suplemento de economía y negocios de El Comercio en el marco de su aniversario-</strong> es un espacio clave de diálogo que reúne a decenas de CEO, líderes gremiales, analistas y autoridades para debatir sobre el futuro económico y político del Perú. El objetivo central de esta jornada es analizar cómo transformar el potencial del país en inversión, empleo y bienestar, abordando retos como la institucionalidad, la seguridad, la infraestructura y la disciplina fiscal. Tras congregar a cerca de 500 asistentes en su tercera entrega por los 22 años del suplemento, el evento celebrará su cuarta edición en mayo del 2027.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
     </section>
+    <section class="cerca" id="mas-cerca-de-ti">
+        <div class="cerca__track-section">
+            <div class="cerca__track-sticky">
+                <div class="cerca__intro">
+                    <p class="cerca__watermark" aria-hidden="true">COMUNIDAD</p>
+                    <span class="cerca__tag">Más cerca de ti</span>
+                    <h2 class="cerca__titulo">Hay historias que nacen<br>de escucharnos</h2>
+                </div>
 
-    <section class="section" id="seccion-destacados">
-        <h2>Destacados</h2>
-        <p>Los momentos que más engagement generaron.</p>
+                <div class="cerca__track-wrap">
+                    <ul class="cerca__track">
+
+                        <li class="cerca__card">
+                            <span class="cerca__card-label">Participación ciudadana</span>
+                            <div class="cerca__card-box">
+                                <div class="cerca__card-foto cerca__card-foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                                <div class="cerca__card-body">
+                                    <h3 class="cerca__card-titulo">Audiencias Vecinales</h3>
+                                    <p class="cerca__card-texto">Desde hace 24 años, acercamos a los vecinos y sus autoridades en un espacio de diálogo donde los ciudadanos expresan sus preocupaciones, plantean soluciones y exigen respuestas. Nuestro compromiso va más allá de escucharlos: hacemos seguimiento a las promesas asumidas por las autoridades.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="cerca__card">
+                            <span class="cerca__card-label">Nuevas generaciones</span>
+                            <div class="cerca__card-box">
+                                <div class="cerca__card-foto cerca__card-foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                                <div class="cerca__card-body">
+                                    <h3 class="cerca__card-titulo">Corresponsales Escolares</h3>
+                                    <p class="cerca__card-texto">En alianza con Unicef, impulsamos a niños y adolescentes de todo el Perú a mirar su entorno con sentido crítico, investigar y contar sus propias historias. A través de talleres y mentorías periodísticas, contribuimos a formar ciudadanos comprometidos con su comunidad y conscientes del valor de la información.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="cerca__card">
+                            <span class="cerca__card-label">Pasiones que nos unen</span>
+                            <div class="cerca__card-box">
+                                <div class="cerca__card-foto cerca__card-foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                                <div class="cerca__card-body">
+                                    <h3 class="cerca__card-titulo">Peruanos que suman</h3>
+                                    <p class="cerca__card-texto">En alianza con el BCP, recorremos el Perú para visibilizar las historias de personas que, con esfuerzo, creatividad y compromiso, transforman sus comunidades. En su tercera edición, Peruanos que Suman llegó a más de 20 regiones y reunió a nueve finalistas. Nuestros lectores también fueron parte de este reconocimiento, eligiendo la historia que más los representó.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="cerca__card">
+                            <span class="cerca__card-label">Pensamiento crítico</span>
+                            <div class="cerca__card-box">
+                                <div class="cerca__card-foto cerca__card-foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                                <div class="cerca__card-body">
+                                    <h3 class="cerca__card-titulo">Voz Universitaria</h3>
+                                    <p class="cerca__card-texto">Abrimos nuestras páginas a estudiantes universitarios de todo el Perú para que compartan sus ideas, reflexiones y propuestas sobre los desafíos del país. Buscamos enriquecer el debate público con nuevas perspectivas y promover el compromiso de los futuros profesionales con nuestra sociedad.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="cerca__card">
+                            <span class="cerca__card-label">Liderazgo juvenil</span>
+                            <div class="cerca__card-box">
+                                <div class="cerca__card-foto cerca__card-foto--placeholder" role="img" aria-label="Foto pendiente"></div>
+                                <div class="cerca__card-body">
+                                    <h3 class="cerca__card-titulo">Audiencias Universitarias</h3>
+                                    <p class="cerca__card-texto">Con el apoyo técnico de IDEA Internacional, acercamos a los jóvenes universitarios a sus autoridades y representantes políticos. A través de talleres y encuentros en Lima y regiones, promovemos el diálogo directo, la participación democrática y la formación de ciudadanos informados, capaces de expresar sus inquietudes y exigir respuestas.</p>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
+    <section class="tema" id="asi-lo-contamos"><h2>Así lo contamos</h2></section>
+    <section class="tema" id="nos-renovamos"><h2>Nos renovamos</h2></section>
+    <section class="tema" id="nuestra-huella"><h2>Nuestra huella</h2></section>
+    <section class="tema" id="gracias"><h2>Gracias</h2></section>
 
-    <section class="section" id="seccion-mas">
-        <h2>Más</h2>
-        <p>Otros datos y cifras del año.</p>
-    </section>
-
-    <section class="section" id="seccion-ec">
-        <h2>EC</h2>
-        <p>Contenido de la sección EC.</p>
-    </section>
-
-    <script>
-    (function(){
-        const stage = document.getElementById('wheelStage');
-        const itemsList = document.getElementById('wheelItems');
-        const centerEl = document.getElementById('wheelCenter');
-
-        const eyeIcon = '<svg viewBox="0 0 24 16" fill="none"><path d="M1 8C5 2 19 2 23 8C19 14 5 14 1 8Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="8" r="3" fill="currentColor"/></svg>';
-        const smileyIcon = '<svg viewBox="0 0 24 14" fill="none"><circle cx="6.5" cy="3" r="1.7" fill="currentColor"/><circle cx="17.5" cy="3" r="1.7" fill="currentColor"/><path d="M4 8C7.5 13 16.5 13 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-
-        // 8 evenly spaced slots (45deg apart), starting at "left" (180deg in
-        // the atan2 convention used below: 0=right, 90=down, 180=left, 270=up).
-        // One slot is always left empty, matching the reference wheel.
-        const items = [
-            { target: '#seccion-12-meses', flag: true, html: '<span>12</span><span>meses</span>' },
-            { target: '#seccion-nn', html: '<span>NN</span>' },
-            { target: '#seccion-suscriptores', html: '<span>Suscriptores</span>' },
-            { target: '#seccion-se', html: '<span>SE</span><span class="icon">' + eyeIcon + '</span>' },
-            null, // empty slot
-            { target: '#seccion-destacados', html: '<span class="icon">' + smileyIcon + '</span>', ariaLabel: 'Destacados' },
-            { target: '#seccion-mas', html: '<span>Más</span>' },
-            { target: '#seccion-ec', html: '<span>EC</span>' }
-        ];
-
-        const STEP = 45;
-        const STEP_DURATION = 900; // ms to ease from one slot to the next
-        const DWELL = 1800; // ms paused at each slot before advancing
-        const RESUME_DELAY = 1400; // ms before autoplay resumes after interaction
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        let rotation = 0;
-        let radius = 0;
-        let stageHalfW = 0;
-        let stageHalfH = 0;
-        let centerBox = { left: 0, right: 0, top: 0, bottom: 0 };
-        let lastInteraction = -Infinity;
-        let dragging = false;
-        let moved = false;
-        let startAngle = 0;
-        let pointerId = null;
-        let currentParked = -1;
-
-        let animActive = false;
-        let animFrom = 0;
-        let animTo = 0;
-        let animStart = 0;
-        let nextStepAt = 0;
-
-        const entries = items.map((item, i) => {
-            const baseAngle = 180 + i * STEP;
-            if (!item) {
-                return { baseAngle, el: null, btn: null };
-            }
-            const li = document.createElement('li');
-            li.className = 'wheel-item' + (item.flag ? ' wheel-item--flag' : '');
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.innerHTML = item.html;
-            if (item.ariaLabel) btn.setAttribute('aria-label', item.ariaLabel);
-            btn.addEventListener('click', () => {
-                if (moved) return;
-                const target = document.querySelector(item.target);
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-
-            // Lives outside the button so the button's own clip-path (the
-            // ribbon notch) never clips this arrow, which pokes past the
-            // button's left edge.
-            const arrow = document.createElement('span');
-            arrow.className = 'arrow';
-            arrow.setAttribute('aria-hidden', 'true');
-            li.appendChild(arrow);
-
-            li.appendChild(btn);
-            itemsList.appendChild(li);
-
-            return { baseAngle, el: li, btn, arrow };
-        });
-
-        function normalize(deg){
-            return ((deg % 360) + 360) % 360;
-        }
-
-        function angleFromCenter(x, y, cx, cy){
-            return Math.atan2(y - cy, x - cx) * 180 / Math.PI;
-        }
-
-        function updateRadius(){
-            radius = stage.clientWidth * 0.37;
-            stageHalfW = stage.clientWidth / 2;
-            stageHalfH = stage.clientHeight / 2;
-        }
-
-        // Stage-local (relative to the stage's own top-left corner) box of
-        // the "2026" centerpiece, so orbiting items can be hidden while they
-        // would otherwise overlap it.
-        function measureCenterBox(){
-            const stageRect = stage.getBoundingClientRect();
-            const r = centerEl.getBoundingClientRect();
-            centerBox = {
-                left: r.left - stageRect.left,
-                right: r.right - stageRect.left,
-                top: r.top - stageRect.top,
-                bottom: r.bottom - stageRect.top
-            };
-        }
-
-        function measureEntrySize(entry){
-            if (!entry || !entry.el) return;
-            entry.halfW = entry.el.offsetWidth / 2;
-            entry.halfH = entry.el.offsetHeight / 2;
-        }
-
-        function measureAllEntries(){
-            entries.forEach(measureEntrySize);
-        }
-
-        function easeInOutCubic(x){
-            return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-        }
-
-        function setParked(index){
-            if (index === currentParked) return;
-            if (currentParked !== -1 && entries[currentParked] && entries[currentParked].el) {
-                entries[currentParked].el.classList.remove('is-parked');
-                measureEntrySize(entries[currentParked]);
-            }
-            if (index !== -1 && entries[index] && entries[index].el) {
-                entries[index].el.classList.add('is-parked');
-                measureEntrySize(entries[index]);
-            }
-            currentParked = index;
-        }
-
-        function render(){
-            let parkedIndex = -1;
-            entries.forEach((entry, idx) => {
-                if (!entry.el) return;
-                const angleDeg = entry.baseAngle + rotation;
-                const rad = angleDeg * Math.PI / 180;
-                const x = radius * Math.cos(rad);
-                const y = radius * Math.sin(rad);
-                entry.el.style.transform = 'translate(-50%, -50%) translate(' + x + 'px, ' + y + 'px)';
-
-                // Hide an item while it would overlap the "2026" centerpiece,
-                // fading it back in once it has moved clear.
-                if (entry.halfW != null) {
-                    const cx = stageHalfW + x;
-                    const cy = stageHalfH + y;
-                    const overlaps = (cx + entry.halfW) > centerBox.left &&
-                        (cx - entry.halfW) < centerBox.right &&
-                        (cy + entry.halfH) > centerBox.top &&
-                        (cy - entry.halfH) < centerBox.bottom;
-                    entry.el.classList.toggle('is-eclipsed', overlaps);
-                }
-
-                const norm = normalize(angleDeg);
-                const diffToLeft = Math.min(Math.abs(norm - 180), 360 - Math.abs(norm - 180));
-                if (diffToLeft < STEP / 2) parkedIndex = idx;
-            });
-            setParked(parkedIndex);
-        }
-
-        function tick(t){
-            if (dragging) {
-                animActive = false;
-                nextStepAt = 0;
-            } else {
-                const idle = performance.now() - lastInteraction > RESUME_DELAY;
-                if (idle && !prefersReducedMotion) {
-                    if (animActive) {
-                        const p = Math.min(1, (t - animStart) / STEP_DURATION);
-                        rotation = animFrom + (animTo - animFrom) * easeInOutCubic(p);
-                        if (p >= 1) {
-                            rotation = animTo;
-                            animActive = false;
-                            nextStepAt = t + DWELL;
-                        }
-                    } else {
-                        if (nextStepAt === 0) nextStepAt = t + DWELL;
-                        if (t >= nextStepAt) {
-                            animActive = true;
-                            animStart = t;
-                            animFrom = rotation;
-                            animTo = rotation + STEP;
-                        }
-                    }
-                } else {
-                    animActive = false;
-                    nextStepAt = 0;
-                }
-            }
-            render();
-            requestAnimationFrame(tick);
-        }
-
-        stage.addEventListener('pointerdown', (e) => {
-            dragging = true;
-            moved = false;
-            stage.classList.add('is-dragging');
-            pointerId = e.pointerId;
-            stage.setPointerCapture(pointerId);
-            const rect = stage.getBoundingClientRect();
-            startAngle = angleFromCenter(e.clientX, e.clientY, rect.left + rect.width / 2, rect.top + rect.height / 2);
-            lastInteraction = performance.now();
-        });
-
-        stage.addEventListener('pointermove', (e) => {
-            if (!dragging) return;
-            const rect = stage.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const current = angleFromCenter(e.clientX, e.clientY, cx, cy);
-            let delta = current - startAngle;
-            delta = ((delta + 180) % 360 + 360) % 360 - 180;
-            if (Math.abs(delta) > 0.5) moved = true;
-            rotation += delta;
-            startAngle = current;
-            lastInteraction = performance.now();
-            render();
-        });
-
-        function endDrag(){
-            dragging = false;
-            stage.classList.remove('is-dragging');
-            if (pointerId !== null) {
-                try { stage.releasePointerCapture(pointerId); } catch (err) {}
-                pointerId = null;
-            }
-        }
-
-        stage.addEventListener('pointerup', endDrag);
-        stage.addEventListener('pointercancel', endDrag);
-
-        stage.addEventListener('wheel', (e) => {
-            e.preventDefault();
-            rotation += e.deltaY * 0.12;
-            lastInteraction = performance.now();
-            render();
-        }, { passive: false });
-
-        window.addEventListener('resize', () => {
-            updateRadius();
-            measureCenterBox();
-            measureAllEntries();
-            render();
-        });
-
-        updateRadius();
-        measureCenterBox();
-        measureAllEntries();
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(() => {
-                measureCenterBox();
-                measureAllEntries();
-            });
-        }
-        requestAnimationFrame(tick);
-    })();
-    </script>
+    <script src="./js/video-manager.js"></script>
+    <script src="./js/hero.js"></script>
+    <script src="./js/cupula.js"></script>
+    <script src="./js/favoritas.js"></script>
+    <script src="./js/director.js"></script>
+    <script src="./js/momentos.js"></script>
+    <script src="./js/titular.js"></script>
+    <script src="./js/adn.js"></script>
+    <script src="./js/conversa.js"></script>
+    <script src="./js/sociales.js"></script>
+    <script src="./js/pasiones.js"></script>
+    <script src="./js/cerca.js"></script>
 
 </body>
 </html>

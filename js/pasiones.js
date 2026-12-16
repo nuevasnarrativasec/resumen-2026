@@ -1,0 +1,67 @@
+(function () {
+    var section = document.querySelector('.pasiones');
+    if (!section) return;
+
+    var tabsRow = section.querySelector('.pasiones__tabs');
+    var tabs = section.querySelectorAll('.pasiones__tab');
+    var tail = section.querySelector('.pasiones__tail');
+    var panelsWrap = section.querySelector('.pasiones__panels');
+    var panels = section.querySelectorAll('.pasiones__panel');
+
+    var activeTab = null;
+
+    function positionTail(tab) {
+        var tabRect = tab.getBoundingClientRect();
+        var rowRect = tabsRow.getBoundingClientRect();
+        var rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        var overhang = rootFontSize * 0.3;
+        tail.style.left = (tabRect.left - rowRect.left - overhang) + 'px';
+        tail.style.top = (tabRect.top - rowRect.top + tabRect.height) + 'px';
+        tail.style.width = (tabRect.width + overhang * 2) + 'px';
+
+        var threshold = 2;
+        var flushLeft = (tabRect.left - rowRect.left) <= threshold;
+        var flushRight = (rowRect.right - tabRect.right) <= threshold;
+        panels.forEach(function (p) {
+            var isActive = p.classList.contains('is-active');
+            p.classList.toggle('pasiones__panel--flush-left', isActive && flushLeft);
+            p.classList.toggle('pasiones__panel--flush-right', isActive && flushRight);
+        });
+    }
+
+    function activate(tab) {
+        var key = tab.dataset.pasionesTab;
+        var accent = getComputedStyle(tab).getPropertyValue('--tab-accent').trim() || '#111';
+        activeTab = tab;
+
+        tabs.forEach(function (t) {
+            var isActive = t === tab;
+            t.classList.toggle('is-active', isActive);
+            var img = t.querySelector('.pasiones__tab-img');
+            if (img && img.dataset.active && img.dataset.inactive) {
+                img.src = isActive ? img.dataset.active : img.dataset.inactive;
+            }
+        });
+
+        panels.forEach(function (p) {
+            p.classList.toggle('is-active', p.dataset.pasionesPanel === key);
+        });
+
+        panelsWrap.classList.add('is-visible');
+        panelsWrap.style.setProperty('--accent', accent);
+
+        tail.style.background = accent;
+        tail.classList.add('is-visible');
+        positionTail(tab);
+    }
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            activate(tab);
+        });
+    });
+
+    window.addEventListener('resize', function () {
+        if (activeTab) positionTail(activeTab);
+    });
+})();
