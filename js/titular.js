@@ -110,7 +110,7 @@
     }
 
     var initialTab = tabs.filter(function(t){ return t.classList.contains('is-active'); })[0];
-    activePanelName = initialTab ? initialTab.dataset.tab : (panels[0] && panels[0].dataset.panel);
+    activePanelName = initialTab ? initialTab.dataset.tab : null;
 
     tabs.forEach(function(tab){
         tab.addEventListener('click', function(){

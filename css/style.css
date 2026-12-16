@@ -993,6 +993,7 @@ body{
 
 #mas-alla-del-titular{
     padding-top: 150px;
+    padding-bottom: 80px;
 }
 
 .titular{
@@ -1304,10 +1305,13 @@ body{
     display: block;
     color: #111;
     font-family: 'Roboto', system-ui, sans-serif;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 0.8rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    background: #f8cd3b;
+    width: fit-content;
+    padding: 4px;
 }
 
 .aprendizaje__titulo{
@@ -1385,6 +1389,7 @@ body{
 .adn{
     position: relative;
     background: #fffdf6;
+    padding-bottom: 100px;
 }
 
 .adn__intro{
@@ -2258,11 +2263,44 @@ body{
     background: #6b6b6b;
 }
 
+.pasiones__foto-credito{
+    margin: 0 0 0.5rem;
+    color: #6b6b6b;
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: right;
+}
+
 .pasiones__stat-top{
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     column-gap: 0.7rem;
     margin-top: 1.25rem;
+}
+
+.pasiones__stat-info{
+    display: flex;
+    flex-direction: column;
+}
+
+.pasiones__stat-desc{
+    margin: 0;
+    max-width: 16rem;
+    color: #333;
+        font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.pasiones__stat-sub{
+    margin: 0;
+    color: #111;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    line-height: 1.25;
 }
 
 .pasiones__stat-numero{
@@ -2279,7 +2317,7 @@ body{
     color: #111;
     font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1.6rem;
     line-height: 1.25;
     text-transform: uppercase;
     letter-spacing: 0.02em;
@@ -2290,11 +2328,15 @@ body{
 }
 
 .pasiones__texto p{
-    margin: 0;
+    margin: 0 0 1rem;
     color: #333;
     font-family: 'Roboto', system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
+}
+
+.pasiones__texto p:last-child{
+    margin-bottom: 0;
 }
 
 .pasiones__texto p strong{
