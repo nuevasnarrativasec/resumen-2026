@@ -1,0 +1,125 @@
+(function(){
+    var section = document.querySelector('.coberturas');
+    if(!section) return;
+
+    var tabs = Array.prototype.slice.call(section.querySelectorAll('.coberturas__tab'));
+    var panels = Array.prototype.slice.call(section.querySelectorAll('.coberturas__panel'));
+
+    var RATIO = 3; // múltiplo de 100vh de scroll por bloque de texto
+    var SLIDE = 36; // px de desplazamiento vertical al entrar/salir
+
+    var stages = Array.prototype.slice.call(section.querySelectorAll('.coberturas__stage')).map(function(stage){
+        var sticky = stage.querySelector('.coberturas__sticky');
+        var imgs = Array.prototype.slice.call(stage.querySelectorAll('.coberturas__img'));
+        var boxes = Array.prototype.slice.call(stage.querySelectorAll('.coberturas__box')).sort(function(a, b){
+            return (parseInt(a.dataset.step, 10) || 0) - (parseInt(b.dataset.step, 10) || 0);
+        });
+
+        return { stage: stage, sticky: sticky, imgs: imgs, boxes: boxes, count: boxes.length, scrollRange: 0 };
+    });
+
+    /* El bloque entra con fade + parallax de abajo hacia arriba, se mantiene y luego sale antes de que aparezca el siguiente */
+    function blockInOut(t){
+        if(t < 0.2) return { opacity: t / 0.2, y: (1 - t / 0.2) * SLIDE };
+        if(t > 0.8){
+            var p = (t - 0.8) / 0.2;
+            return { opacity: Math.max(0, 1 - p), y: -p * SLIDE };
+        }
+        return { opacity: 1, y: 0 };
+    }
+
+    function blockInHold(t){
+        if(t < 0.2) return { opacity: t / 0.2, y: (1 - t / 0.2) * SLIDE };
+        return { opacity: 1, y: 0 };
+    }
+
+    function recalcStage(s){
+        if(!s.count) return;
+        var unit = window.innerHeight * RATIO;
+        s.scrollRange = unit * s.count;
+        var stickyHeight = s.sticky.offsetHeight;
+        s.stage.style.height = (stickyHeight + s.scrollRange) + 'px';
+    }
+
+    function updateStage(s){
+        if(!s.count) return;
+
+        var rect = s.stage.getBoundingClientRect();
+        var scrolled = -rect.top;
+        var progress = s.scrollRange > 0 ? scrolled / s.scrollRange : 0;
+        progress = Math.min(Math.max(progress, 0), 1);
+
+        var raw = progress * s.count;
+        var index = Math.min(Math.floor(raw), s.count - 1);
+        var t = raw - index;
+        var isLast = index === s.count - 1;
+
+        var activeFrame = s.boxes[index] ? s.boxes[index].dataset.frame : '0';
+
+        s.imgs.forEach(function(img){
+            img.classList.toggle('is-active', (img.dataset.frame || '0') === activeFrame);
+        });
+
+        s.boxes.forEach(function(box, i){
+            var state = { opacity: 0, y: SLIDE };
+            if(i === index) state = isLast ? blockInHold(t) : blockInOut(t);
+            box.style.opacity = state.opacity;
+            box.style.transform = 'translateY(' + state.y + 'px)';
+        });
+    }
+
+    var ticking = false;
+    function onScroll(){
+        if(!ticking){
+            requestAnimationFrame(function(){
+                stages.forEach(updateStage);
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }
+
+    function onResize(){
+        stages.forEach(recalcStage);
+        stages.forEach(updateStage);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+
+    onResize();
+
+    if(document.fonts && document.fonts.ready){
+        document.fonts.ready.then(onResize);
+    }
+
+    /* Pestañas: una sola cobertura visible a la vez */
+    tabs.forEach(function(tab){
+        tab.addEventListener('click', function(){
+            if(tab.classList.contains('is-active')) return;
+
+            var target = tab.dataset.tab;
+
+            tabs.forEach(function(t){
+                var active = t === tab;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+
+            var activePanel = null;
+            panels.forEach(function(p){
+                var active = p.dataset.panel === target;
+                p.classList.toggle('is-active', active);
+                if(active) activePanel = p;
+            });
+
+            onResize();
+
+            if(activePanel){
+                requestAnimationFrame(function(){
+                    activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+        });
+    });
+})();

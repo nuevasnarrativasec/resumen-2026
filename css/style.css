@@ -2429,11 +2429,11 @@ body{
 .cerca__track{
     position: relative;
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     gap: clamp(1.5rem, 3vw, 2.25rem);
     list-style: none;
     margin: 0;
-    padding: 0 clamp(1.5rem, 5vw, 5rem) 0 0;
+    padding: 0 clamp(3rem, 10vw, 8rem) 0 0;
     width: max-content;
     will-change: transform;
 }
@@ -2442,7 +2442,7 @@ body{
     flex: none;
     display: flex;
     flex-direction: column;
-    width: clamp(16rem, 26vw, 20rem);
+    width: clamp(16rem, 26vw, 23rem);
 }
 
 .cerca__card-label{
@@ -2459,6 +2459,7 @@ body{
 
 .cerca__card-box{
     display: flex;
+    flex: 1;
     flex-direction: column;
     border-radius: 1.25rem;
     overflow: hidden;
@@ -2466,6 +2467,7 @@ body{
 }
 
 .cerca__card-foto{
+    flex-shrink: 0;
     width: 100%;
     aspect-ratio: 7 / 4;
     object-fit: cover;
@@ -2477,8 +2479,22 @@ body{
 }
 
 .cerca__card-body{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: clamp(1.5rem, 3vw, 2rem) clamp(1.25rem, 3vw, 1.75rem) clamp(2rem, 4vw, 2.75rem);
     text-align: center;
+    padding-top: 10px;
+}
+
+.cerca__card-credito{
+    margin: 0 0 clamp(0.85rem, 2vw, 1.1rem);
+    color: #6b6b6b;
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
 }
 
 .cerca__card-titulo{
@@ -2502,6 +2518,308 @@ body{
     .cerca__card{
         width: min(18rem, 78vw);
     }
+}
+
+/* ---------- Coberturas (Así lo contamos) ---------- */
+
+.coberturas{
+    position: relative;
+    background: #fffdf6;
+}
+
+.coberturas__intro{
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 5rem) clamp(2.5rem, 6vw, 4rem);
+    text-align: left;
+}
+
+.coberturas__watermark{
+    position: absolute;
+    top: -2vw;
+    left: 0;
+    z-index: 0;
+    margin: 0;
+    white-space: nowrap;
+    color: #f4f1e8;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(6rem, 26vw, 23rem);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.coberturas__tag{
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    background: #f7cd3b;
+    color: #111;
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+}
+
+.coberturas__headline{
+    position: relative;
+    z-index: 1;
+    margin: 1rem 0 0;
+    max-width: 54rem;
+    color: #111;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+}
+
+.coberturas__hint{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+    color: #2b2b2b;
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-size: 0.85rem;
+    margin-top: 180px;
+}
+    .coberturas__hint img{
+        max-width: 17px;
+    }
+
+.coberturas__tabs{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.coberturas__tab{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.6rem;
+    min-width: 11rem;
+    padding: 0 1.6rem;
+    border: 1px solid #111;
+    border-radius: 15px;
+    background: #fff;
+    color: #111;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.coberturas__tab:hover,
+.coberturas__tab.is-active{
+    background: #111;
+    color: #fff;
+}
+
+.coberturas__panels{
+    position: relative;
+}
+
+.coberturas__panel{
+    display: none;
+}
+
+.coberturas__panel.is-active{
+    display: block;
+}
+
+.coberturas__pending{
+    margin: 0;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 5rem) clamp(4rem, 10vw, 7rem);
+    color: #6b6b6b;
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.coberturas__stage{
+    position: relative;
+}
+
+.coberturas__sticky{
+    position: sticky;
+    top: 0;
+}
+
+.coberturas__credito{
+    margin: 0 0 0.6rem;
+    padding: 0 clamp(1.5rem, 5vw, 5rem);
+    color: #6b6b6b;
+    font-family: 'Roboto', system-ui, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.coberturas__media{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #6b6b6b;
+}
+
+.coberturas__img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.coberturas__img.is-active{
+    opacity: 1;
+}
+
+.coberturas__boxes{
+    position: absolute;
+    left: 54%;
+    right: clamp(1rem, 4vw, 2.5rem);
+    top: 30%;
+    z-index: 2;
+}
+
+.coberturas__box{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    padding: clamp(1.4rem, 2.4vw, 2rem);
+    opacity: 0;
+    will-change: opacity, transform;
+}
+
+.coberturas__box--titulo{
+    background: #111;
+}
+    .coberturas__box--titulo h3{
+        margin: 0;
+        color: #fff;
+        font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+        line-height: 1.15;
+    }
+
+.coberturas__box--texto{
+    background: #fff;
+}
+    .coberturas__box--texto p{
+        margin: 0;
+        color: #222;
+        font-family: 'Roboto', system-ui, sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+.coberturas__box--stat{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: #e9e3d8;
+}
+    .coberturas__stat-pre{
+        color: #111;
+        font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+        font-size: 0.95rem;
+    }
+    .coberturas__stat-numero{
+        color: #111;
+        font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+        line-height: 1;
+    }
+    .coberturas__stat-label{
+        color: #111;
+        font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+    }
+    .coberturas__stat-desc{
+        margin: 0.3rem 0 0;
+        color: #333;
+        font-family: 'Roboto', system-ui, sans-serif;
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+@media (max-width: 760px){
+    .coberturas__boxes{
+        left: clamp(1rem, 6vw, 2rem);
+        right: clamp(1rem, 6vw, 2rem);
+        top: auto;
+        bottom: clamp(1rem, 4vw, 2rem);
+    }
+}
+
+/* ---------- Hito: páginas vistas ---------- */
+
+.hito{
+    background: #fffdf6;
+    padding: clamp(4rem, 10vw, 7rem) 1.5rem;
+}
+
+.hito__content{
+    max-width: 50rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hito__pre{
+    margin: 0;
+    color: #111;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.hito__numero{
+    margin: 0;
+    color: #111;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    line-height: 1.05;
+}
+
+.hito__label{
+    margin: clamp(0.75rem, 2vw, 1.25rem) 0 0;
+    color: #111;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+}
+
+.hito__sub{
+    margin: 0.2rem 0 0;
+    color: #111;
+    font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(1.1rem, 2.2vw, 1.7rem);
 }
 
 /* ---------- Secciones temáticas (placeholder) ---------- */
