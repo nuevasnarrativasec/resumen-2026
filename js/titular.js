@@ -1,11 +1,22 @@
 (function(){
-    var section = document.querySelector('.titular');
     var tabs = Array.prototype.slice.call(document.querySelectorAll('.titular__tab'));
     var panels = Array.prototype.slice.call(document.querySelectorAll('.titular__panel'));
 
-    var inView = false;
     var activePanelName = null;
     var panelData = {};
+    var stickyObserver = null;
+
+    if('IntersectionObserver' in window){
+        stickyObserver = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                var name = entry.target.dataset.panelName;
+                var d = panelData[name];
+                if(!d) return;
+                d.inView = entry.isIntersecting;
+                if(activePanelName === name) d.updatePlayState();
+            });
+        }, { threshold: 0.15 });
+    }
 
     panels.forEach(function(panel){
         var name = panel.dataset.panel;
@@ -29,6 +40,7 @@
         if(playBtn && video){
             playBtn.addEventListener('click', function(){
                 if(video.paused){
+                    video.muted = false;
                     var result = video.play();
                     if(result && result.catch) result.catch(function(){});
                 } else {
@@ -37,13 +49,15 @@
             });
         }
 
-        function updatePlayState(){
+        function updatePlayState(unmute){
             if(!video) return;
-            if(activePanelName === name && inView){
+            if(activePanelName === name && data.inView){
+                if(unmute) video.muted = false;
                 var result = video.play();
                 if(result && result.catch) result.catch(function(){});
             } else {
                 video.pause();
+                video.muted = true;
             }
         }
 
@@ -66,12 +80,25 @@
             track.style.transform = 'translateX(' + (-maxTranslate * progress) + 'px)';
         }
 
-        panelData[name] = {
+        // Panels without a horizontal track have nothing to gate on, so they're
+        // always considered "in view" once active. Panels with a track rely on the
+        // sticky video wrapper's own visibility (set via stickyObserver below),
+        // since the outer .titular section is too tall/variable for a meaningful
+        // intersection ratio.
+        var data = {
             hasTrack: hasTrack,
+            inView: !hasTrack,
             recalcHeight: recalcHeight,
             update: update,
             updatePlayState: updatePlayState
         };
+
+        panelData[name] = data;
+
+        if(hasTrack && stickyObserver){
+            trackSticky.dataset.panelName = name;
+            stickyObserver.observe(trackSticky);
+        }
     });
 
     function currentData(){
@@ -98,17 +125,6 @@
         }
     }
 
-    if(section && 'IntersectionObserver' in window){
-        var sectionObserver = new IntersectionObserver(function(entries){
-            entries.forEach(function(entry){
-                inView = entry.isIntersecting;
-                var d = currentData();
-                if(d) d.updatePlayState();
-            });
-        }, { threshold: 0.3 });
-        sectionObserver.observe(section);
-    }
-
     var initialTab = tabs.filter(function(t){ return t.classList.contains('is-active'); })[0];
     activePanelName = initialTab ? initialTab.dataset.tab : null;
 
@@ -130,11 +146,15 @@
 
             if(outgoing) outgoing.updatePlayState();
             if(incoming){
+                // The tab the user just pressed is, by definition, visible: don't
+                // wait for the IntersectionObserver (which only fires after the
+                // browser re-measures layout) before honoring the click.
+                incoming.inView = true;
                 if(incoming.hasTrack){
                     incoming.recalcHeight();
                     incoming.update();
                 }
-                incoming.updatePlayState();
+                incoming.updatePlayState(true);
             }
         });
     });

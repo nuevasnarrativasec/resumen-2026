@@ -15,6 +15,33 @@
 </head>
 <body>
 
+    <nav class="side-nav" id="sideNav" aria-label="Menú de secciones">
+        <button type="button" class="side-nav__toggle" id="sideNavToggle" aria-expanded="false" aria-controls="sideNavPanel">
+            <span class="side-nav__toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="side-nav__toggle-label">Menú</span>
+        </button>
+
+        <div class="side-nav__scrim" id="sideNavScrim"></div>
+
+        <div class="side-nav__panel" id="sideNavPanel">
+            <ul class="side-nav__list">
+                <li><a href="#tus-favoritas">Tus favoritas</a></li>
+                <li><a href="#en-imagenes">En imágenes</a></li>
+                <li><a href="#mas-alla-del-titular">Más allá del titular</a></li>
+                <li><a href="#nuestro-adn">Nuestro ADN</a></li>
+                <li><a href="#dale-play">Dale play</a></li>
+                <li><a href="#pasiones-que-nos-unen">Pasiones que nos unen</a></li>
+                <li><a href="#mas-cerca-de-ti">Más cerca de ti</a></li>
+                <li><a href="#asi-lo-contamos">Así lo contamos</a></li>
+                <li><a href="#nos-renovamos">Nos renovamos</a></li>
+                <li><a href="#nuestra-huella">Nuestra huella</a></li>
+                <li><a href="#gracias">Gracias</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <section class="hero">
         <div class="hero__sticky">
 
@@ -899,7 +926,7 @@
                                 <li class="aprendizaje" data-aprendizaje="1">
                                     <div class="aprendizaje__media aprendizaje__media--video">
                                         <video class="aprendizaje__video" muted loop playsinline preload="metadata">
-                                            <!-- Video pendiente: agregar <source src="..."> (y poster) cuando esté disponible -->
+                                            <source src="./video/mas-alla-del-titular/video-ecdata.mp4" type="video/mp4">
                                         </video>
                                         <button type="button" class="aprendizaje__play-btn" aria-label="Reproducir o pausar video">
                                             <span class="aprendizaje__play-triangle"></span>
@@ -983,7 +1010,7 @@
                                 <li class="aprendizaje" data-aprendizaje="1">
                                     <div class="aprendizaje__media aprendizaje__media--video">
                                         <video class="aprendizaje__video" muted loop playsinline preload="metadata">
-                                            <!-- Video pendiente: agregar <source src="..."> (y poster) cuando esté disponible -->
+                                            <source src="./video/mas-alla-del-titular/video-nuevas-narrativas.mp4" type="video/mp4">
                                         </video>
                                         <button type="button" class="aprendizaje__play-btn" aria-label="Reproducir o pausar video">
                                             <span class="aprendizaje__play-triangle"></span>
@@ -1612,9 +1639,181 @@
         </div>
     </section>
 
-    <section class="tema" id="nos-renovamos"><h2>Nos renovamos</h2></section>
-    <section class="tema" id="nuestra-huella"><h2>Nuestra huella</h2></section>
-    <section class="tema" id="gracias"><h2>Gracias</h2></section>
+    <section class="renovamos" id="nos-renovamos">
+
+        <div class="renovamos__intro">
+            <p class="renovamos__watermark" aria-hidden="true">CAMBIO</p>
+            <span class="renovamos__tag">Nos renovamos</span>
+            <h2 class="renovamos__titulo">El mismo compromiso,<br>una nueva experiencia</h2>
+
+            <div class="renovamos__tabs" role="tablist" aria-label="Nos renovamos">
+                <button type="button" class="renovamos__tab is-active" data-tab="web" role="tab" aria-selected="true">Web</button>
+                <button type="button" class="renovamos__tab" data-tab="papel" role="tab" aria-selected="false">Papel</button>
+            </div>
+        </div>
+
+        <div class="renovamos__panels">
+
+            <div class="renovamos__panel is-active" data-panel="web">
+                <h3 class="renovamos__panel-titulo">El Comercio estrena nuevo rostro digital</h3>
+                <div class="renovamos__texto">
+                    <p>A 186 años de su fundación y casi tres décadas de su edición digital, El Comercio renueva su portada con un diseño más limpio, ágil y ordenado, pensado para facilitar el acceso a las noticias más importantes y mejorar la experiencia de navegación.</p>
+                    <p>La transformación también incorpora mayor presencia de videos, transmisiones en vivo y Merlín, el chatbot de inteligencia artificial. Una apuesta por integrar innovación y periodismo de calidad para ofrecer una experiencia informativa más cercana y dinámica.</p>
+                </div>
+                <div class="renovamos__frame">
+                    <div class="renovamos__frame-inner">
+                        <video class="renovamos__video" muted loop playsinline preload="metadata">
+                            <source src="./video/evolucion-web.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <div class="renovamos__panel" data-panel="papel">
+                <h3 class="renovamos__panel-titulo">El nuevo El Dominical</h3>
+                <div class="renovamos__texto">
+                    <p>El 1 de noviembre, la edición impresa de El Comercio presentó a los lectores una grata sorpresa: El Dominical recuperó su formato de cuerpo independiente e incorporó más contenidos para toda la familia. Informes sobre tecnología, mascotas, salud y bienestar, así como un espacio para los niños (GenioKids) y un Geniograma, nos acompañan ahora cada domingo.</p>
+                </div>
+                <div class="renovamos__hint">
+                    <img src="./img/icon-deslizar.png" alt="">
+                    <span>Desliza para ver más</span>
+                </div>
+                <div class="renovamos__gallery">
+                    <div class="renovamos__gallery-scroll">
+                        <img src="./img/nos-renovamos/papel-1.jpg" alt="El nuevo El Dominical" class="renovamos__gallery-img">
+                    </div>
+                </div>
+
+                <div class="renovamos__texto renovamos__texto--segundo">
+                    <p>Esta selección reúne cuatro piezas gráficas que abordan —desde la prevención sísmica en edificios de altura hasta la emergencia ambiental en el litoral peruano, la memoria histórica de Chernóbil y el cuarto centenario de la basílica en el Vaticano— temas de alto impacto, condensando datos, contextos y alertas en una lectura visual clara y directa.</p>
+                </div>
+                <div class="renovamos__hint">
+                    <img src="./img/icon-deslizar.png" alt="">
+                    <span>Desliza para ver más</span>
+                </div>
+                <div class="renovamos__gallery">
+                    <div class="renovamos__gallery-scroll">
+                        <img src="./img/nos-renovamos/papel-2.jpg" alt="Piezas gráficas de El Dominical" class="renovamos__gallery-img">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    <section class="huella" id="nuestra-huella">
+
+        <div class="huella__intro">
+            <p class="huella__watermark" aria-hidden="true">RIGOR</p>
+            <span class="huella__tag">Nuestra huella</span>
+            <h2 class="huella__titulo">Un periodismo que trasciende fronteras</h2>
+
+            <div class="huella__logos">
+                <img src="./img/nuestra-huella/MEDIA.png" alt="SCImago Media Rankings" class="huella__logo">
+                <img src="./img/nuestra-huella/sip.jpg" alt="Sociedad Interamericana de Prensa" class="huella__logo">
+                <img src="./img/nuestra-huella/wanifra.jpg" alt="World Association of News Publishers" class="huella__logo">
+                <img src="./img/nuestra-huella/gijn.jpg" alt="Global Investigative Journalism Network" class="huella__logo">
+                <img src="./img/nuestra-huella/merco.jpg" alt="Merco Talento" class="huella__logo">
+            </div>
+
+            <div class="huella__texto">
+                <p>En un año en el que la inteligencia artificial transformó la manera de buscar y consumir noticias, decidimos renovarnos pensando en tu experiencia. En febrero lanzamos una nueva edición digital para ofrecerte una navegación más intuitiva, mayor protagonismo del video y la llegada de Merlín, nuestro asistente de inteligencia artificial.</p>
+                <p>Pero la tecnología por sí sola no hace mejor periodismo; lo hacen las personas que la dominan. Por eso, nuestra redacción se mantuvo en aprendizaje constante: culminamos nuestra participación en los programas Newsroom AI Catalyst y AI Futures Lab —de WAN-IFRA y OpenAI— y nos sumamos al AI-Powered Next Gen News Sprint, de News Product Alliance. Porque innovar solo cobra sentido cuando eleva la calidad de lo que lees cada día.</p>
+            </div>
+
+            <a href="#" class="huella__btn">Ver más</a>
+        </div>
+
+    </section>
+
+    <!-- Cortador: esta sección NO es una temática del menú, solo es un separador con el video del subdirector -->
+    <section class="director" id="cortador-carlos-salas">
+        <div class="director__inner">
+
+            <div class="director__video-wrap">
+                <video class="director__video" poster="./img/cover-video-carlos-salas.png" muted loop playsinline preload="metadata">
+                    <source src="./video/video-juan-aurelio.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="director__btn" aria-label="Reproducir o pausar video">
+                    <span class="director__btn-triangle"></span>
+                    <span class="director__btn-pause">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+                <button type="button" class="director__mute-btn is-muted" aria-label="Activar sonido">
+                    <svg class="director__icon-sound" viewBox="0 0 24 24" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9.5V14.5H7L12 19V5L7 9.5H3Z" fill="#fff"/>
+                        <path d="M16 8.5C17 9.5 17.5 10.7 17.5 12C17.5 13.3 17 14.5 16 15.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M18.5 6C20.2 7.7 21 9.8 21 12C21 14.2 20.2 16.3 18.5 18" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="director__icon-mute" viewBox="0 0 24 24" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9.5V14.5H7L12 19V5L7 9.5H3Z" fill="#fff"/>
+                        <path d="M16 9.5L21 14.5M21 9.5L16 14.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="director__content">
+                <p class="director__eyebrow">El futuro es ahora</p>
+                <blockquote class="director__quote">“Lorem ipsum dolor sit amet consectetur adipiscing elit, lectus vel fermentum volutpat felis suscipit, rutrum purus sed viverra fringilla habitasse”.</blockquote>
+                <hr class="director__divider">
+                <p class="director__nombre">Carlos Salas</p>
+                <p class="director__cargo">Subdirector de El Comercio</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="gracias" id="gracias">
+
+        <div class="gracias__intro">
+            <p class="gracias__watermark" aria-hidden="true">CONFIANZA</p>
+            <span class="gracias__tag">Gracias</span>
+
+            <div class="gracias__body">
+                <img src="./img/carita.png" alt="" aria-hidden="true" class="gracias__smiley">
+
+
+                <div class="gracias__content">
+                    <div class="gracias__header">
+                        <h2 class="gracias__titulo">Sigamos escribiendo<br>la historia juntos</h2>
+                        <img src="./img/logo-club-el-comercio.png" alt="Club El Comercio" class="gracias__club-logo">
+                    </div>
+
+                    <p class="gracias__texto">Mosaico de fotos de coberturas, suscriptores y encuentros, acompañado de una invitación a elegir la historia que más marcó su 2026.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="gracias__marquee">
+            <div class="gracias__marquee-row">
+                <div class="gracias__marquee-track">
+                    <img src="./img/suscriptores/foto-1.jpg" alt="Encuentros con suscriptores de El Comercio" class="gracias__marquee-img">
+                    <img src="./img/suscriptores/foto-2.jpg" alt="Encuentros con suscriptores de El Comercio" class="gracias__marquee-img">
+                    <img src="./img/suscriptores/foto-3.jpg" alt="Encuentros con suscriptores de El Comercio" class="gracias__marquee-img">
+                    <img src="./img/suscriptores/foto-1.jpg" alt="" aria-hidden="true" class="gracias__marquee-img">
+                    <img src="./img/suscriptores/foto-2.jpg" alt="" aria-hidden="true" class="gracias__marquee-img">
+                    <img src="./img/suscriptores/foto-3.jpg" alt="" aria-hidden="true" class="gracias__marquee-img">
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <img src="./img/footer/logo-comercio-blanco.png" alt="El Comercio" class="footer__logo">
+
+        <div class="footer__creditos">
+            <p>Textos: Redacción EC</p>
+            <p>Edición de fotos: Myriam Sánchez</p>
+        </div>
+
+        <a href="https://elcomercio.pe/nuevas-narrativas/" target="_blank">
+            <img src="./img/footer/btn-nn.png" alt="Realizado por: Nuevas Narrativas EC" class="footer__btn-nn">
+        </a>
+        
+    </footer>
 
     <script src="./js/video-manager.js"></script>
     <script src="./js/hero.js"></script>
@@ -1629,7 +1828,9 @@
     <script src="./js/pasiones.js"></script>
     <script src="./js/cerca.js"></script>
     <script src="./js/coberturas.js"></script>
+    <script src="./js/renovamos.js"></script>
     <script src="./js/hito.js"></script>
+    <script src="./js/side-nav.js"></script>
 
 </body>
 </html>
