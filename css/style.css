@@ -1252,7 +1252,7 @@ body{
     display: flex;
     align-items: flex-start;
     gap: clamp(1.5rem, 3vw, 2.5rem);
-    width: min(35rem, 85vw);
+    width: min(40rem, 85vw);
     flex: none;
 }
 
@@ -1264,10 +1264,10 @@ body{
     position: relative;
     flex: none;
     height: clamp(14rem, 28vw, 21rem);
-    aspect-ratio: 3 / 4;
-    border-radius: 1.2rem;
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
     overflow: hidden;
-    background: #e4ddc8;
+    padding: 0;
 }
 
 .aprendizaje__media--video{
@@ -1276,8 +1276,8 @@ body{
 
 .aprendizaje__img{
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: 78%;
+    object-fit: contain;
     display: block;
 }
 
