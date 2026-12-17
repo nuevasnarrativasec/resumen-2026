@@ -19,7 +19,12 @@
         pinStartOffset = Math.max(window.innerHeight - trackSticky.offsetHeight, 0);
         trackSticky.style.top = pinStartOffset + 'px';
 
-        trackSection.style.height = (trackSticky.offsetHeight + scrollDistance) + 'px';
+        /* Si el contenido (intro + card) es más alto que el viewport, agregamos scroll extra
+           para que al despegarse el sticky alcance a revelar por completo el texto del card
+           antes de pasar a la siguiente sección */
+        var verticalOverflow = Math.max(trackSticky.offsetHeight - window.innerHeight, 0);
+
+        trackSection.style.height = (trackSticky.offsetHeight + scrollDistance + verticalOverflow) + 'px';
     }
 
     function update(){

@@ -36,6 +36,7 @@
     var stage = document.querySelector('.momentos__stage');
     var toggleWrap = document.querySelector('.momentos__toggle');
     var toggleBtns = toggleWrap ? Array.prototype.slice.call(toggleWrap.querySelectorAll('.momentos__toggle-btn')) : [];
+    var toggleSwitch = toggleWrap ? toggleWrap.querySelector('.momentos__toggle-switch') : null;
 
     if(!section || !sticky || !stage) return;
 
@@ -127,18 +128,29 @@
         update();
     }
 
+    function setRegion(newRegion){
+        if(newRegion === region) return;
+        region = newRegion;
+
+        toggleBtns.forEach(function(b){ b.classList.toggle('is-active', b.dataset.region === region); });
+        if(toggleWrap) toggleWrap.classList.toggle('is-mundo', region === 'mundo');
+        stage.setAttribute('data-region', region);
+
+        update();
+    }
+
     toggleBtns.forEach(function(btn){
         btn.addEventListener('click', function(){
-            if(btn.dataset.region === region) return;
-            region = btn.dataset.region;
-
-            toggleBtns.forEach(function(b){ b.classList.toggle('is-active', b === btn); });
-            if(toggleWrap) toggleWrap.classList.toggle('is-mundo', region === 'mundo');
-            stage.setAttribute('data-region', region);
-
-            update();
+            setRegion(btn.dataset.region);
         });
     });
+
+    if(toggleSwitch){
+        toggleSwitch.style.cursor = 'pointer';
+        toggleSwitch.addEventListener('click', function(){
+            setRegion(region === 'peru' ? 'mundo' : 'peru');
+        });
+    }
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);

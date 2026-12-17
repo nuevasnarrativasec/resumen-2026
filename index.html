@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="./css/style.css?v2">
+    <link rel="stylesheet" href="./css/style.css?v3">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
             <div class="hero__overlay"></div>
 
             <div class="hero__titular-wrap">
-                <h1 class="hero__titular">El año que vivimos juntos.</h1>
+                <h1 class="hero__titular">El año que vivimos juntos</h1>
             </div>
 
             <div class="hero__info">
@@ -395,7 +395,7 @@
                 <li class="conversa__item" data-conversa-item="3">
                     <div class="conversa__video-wrap">
                         <video class="conversa__video" poster="./img/dale-play/cover-asi-funciona-el-poder.jpg" muted loop playsinline preload="metadata">
-                            <!-- Video pendiente: agregar <source src="..."> cuando esté disponible -->
+                            <source src="./video/dale-play/asi-funciona-el-poder.mp4" type="video/mp4">
                         </video>
                         <button type="button" class="conversa__play-btn" aria-label="Reproducir o pausar video">
                             <span class="conversa__play-triangle"></span>
@@ -407,8 +407,9 @@
                     </div>
                     <div class="conversa__card">
                         <div class="conversa__logo-wrap">
-                            <!-- Logo pendiente: este programa aún no tiene logotipo propio -->
-                            <span class="conversa__item-titulo">Así funciona<br>el poder</span>
+                            <a href="https://www.youtube.com/playlist?list=PLEKy_K_hnas4" target="_blank">
+                                <img src="./img/dale-play/logo-asi-funciona-el-poder.png" alt="Así funciona el poder" class="conversa__logo">
+                            </a>
                         </div>
                         <div class="conversa__horario">
                             <p>Lunes a miércoles<br>11 AM a 12:00 PM</p>
@@ -418,7 +419,6 @@
 
                 <li class="conversa__item" data-conversa-item="4">
                     <div class="conversa__video-wrap">
-                        <!-- Cover pendiente: aún no hay foto de portada para este programa -->
                         <video class="conversa__video" poster="./img/dale-play/cover-cuestion-de-fondo.jpg" muted loop playsinline preload="metadata">
                             <source src="./video/dale-play/cuestion-de-fondo.mp4" type="video/mp4">
                         </video>
@@ -432,10 +432,9 @@
                     </div>
                     <div class="conversa__card">
                         <div class="conversa__logo-wrap">
-                            <a href="https://www.youtube.com/watch?v=9Up_iGJUFNk&list=PLNqMh71x0Cy8" target="_blank">
-                                <!-- Logo pendiente: este programa aún no tiene logotipo propio -->
-                                <span class="conversa__item-titulo">Cuestión<br>de fondo</span>
-                            </a>                            
+                            <a href="https://www.youtube.com/playlist?list=PLNqMh71x0Cy8" target="_blank">
+                                <img src="./img/dale-play/logo-cuestion-de-fondo.png" alt="Cuestión de fondo" class="conversa__logo">
+                            </a>
                         </div>
                         <div class="conversa__horario">
                             <p>Martes a jueves<br>11 AM a 12:00 PM</p>
@@ -458,7 +457,7 @@
                     </div>
                     <div class="conversa__card">
                         <div class="conversa__logo-wrap">
-                            <a href="https://www.youtube.com/watch?v=XMAyNuUHsiY" target="_blank">
+                            <a href="https://www.youtube.com/playlist?list=PLVtTtmOMGOJs" target="_blank">
                                 <img src="./img/dale-play/logo-fenomeno-del-nino.png" alt="Al día con el Fenómeno El Niño" class="conversa__logo">
                             </a>
                         </div>
@@ -483,7 +482,7 @@
                     </div>
                     <div class="conversa__card">
                         <div class="conversa__logo-wrap">
-                            <a href="https://www.youtube.com/watch?v=XJy0oiqhRz8&list=PLITVo0xuruo4pluKKWyDrbJJVGjSIbgZu" target="_blank">
+                            <a href="https://www.youtube.com/playlist?list=PLITVo0xuruo4pluKKWyDrbJJVGjSIbgZu" target="_blank">
                                 <img src="./img/dale-play/logo-pasa-en-la-calle.png" alt="Pasa en la calle" class="conversa__logo">
                             </a>                            
                         </div>
@@ -508,7 +507,7 @@
                     </div>
                     <div class="conversa__card">
                         <div class="conversa__logo-wrap">
-                            <a href="https://www.youtube.com/watch?v=CnuLXsrkO0Y" target="_blank">
+                            <a href="https://www.youtube.com/playlist?list=PLITVo0xuruo65O0_g920Yn5J7wrlFOXOZ" target="_blank">
                                 <img src="./img/dale-play/logo-cuenta-la-historia.png" alt="Cuenta la historia con Gonzalo Torres" class="conversa__logo">
                             </a>
                         </div>
@@ -1178,7 +1177,7 @@
             <p class="adn__texto-parrafo">Con un 53% del equipo menor de 40 años —incluido nuestro periodista más joven, de 23 años—, apostamos por el talento emergente sin perder el rigor que nos caracteriza al decano de la prensa peruana.</p>
         </div>
 
-        <p class="adn__photo-credit">Foto: AP</p>
+        <p class="adn__photo-credit">Foto: El Comercio</p>
 
         <div class="adn__photo-section">
             <div class="adn__photo-sticky">
@@ -1719,9 +1718,15 @@
             <div class="huella__texto">
                 <p>En un año en el que la inteligencia artificial transformó la manera de buscar y consumir noticias, decidimos renovarnos pensando en tu experiencia. En febrero lanzamos una nueva edición digital para ofrecerte una navegación más intuitiva, mayor protagonismo del video y la llegada de Merlín, nuestro asistente de inteligencia artificial.</p>
                 <p>Pero la tecnología por sí sola no hace mejor periodismo; lo hacen las personas que la dominan. Por eso, nuestra redacción se mantuvo en aprendizaje constante: culminamos nuestra participación en los programas Newsroom AI Catalyst y AI Futures Lab —de WAN-IFRA y OpenAI— y nos sumamos al AI-Powered Next Gen News Sprint, de News Product Alliance. Porque innovar solo cobra sentido cuando eleva la calidad de lo que lees cada día.</p>
+                <div class="huella__texto-extra" id="huellaTextoExtra" hidden>
+                    <p class="huella__subtitulo">Ver impacto y liderazgo</p>
+                    <p>Este trabajo se tradujo en historias creadas para ayudarte a entender lo complejo. Nuestra cobertura electoral Radiografía del poder —que combinó datos públicos, automatización e IA bajo supervisión periodística— obtuvo el Premio a la Excelencia Periodística 2026 de la SIP en Periodismo de Datos y fue destacada por el Digital News Report del Reuters Institute de Oxford y el Knight Center. A este impulso se sumaron Nuwa Senchi —también recomendado por la Global Investigative Journalism Network— y Papeletas ciudadanas, ambos finalistas en los premios WAN-IFRA.</p>
+                    <p>La confianza que nos respalda también refleja ese compromiso. El ranking SCImago situó a El Comercio como el medio peruano con mejor reputación digital y Merco Talento 2026 ubicó al Grupo El Comercio en el primer lugar del sector Medios de Comunicación. Además, por tercer año consecutivo, nuestro director periodístico, Juan Aurelio Arévalo Miró Quesada, fue elegido el periodista más influyente de la prensa escrita nacional según la Encuesta del Poder de Ipsos y Semana Económica.</p>
+                    <p>Todo esto confirma una convicción que guía cada paso que damos: el futuro del periodismo no depende solo de incorporar nuevas herramientas, sino de usarlas para fortalecer la credibilidad, generar valor público y seguir siendo relevantes en tu día a día.</p>
+                </div>
             </div>
 
-            <a href="#" class="huella__btn">Ver más</a>
+            <button type="button" class="huella__btn" id="huellaBtn" aria-expanded="false" aria-controls="huellaTextoExtra">Ver más</button>
         </div>
 
     </section>
@@ -1831,6 +1836,7 @@
     <script src="./js/renovamos.js"></script>
     <script src="./js/hito.js"></script>
     <script src="./js/side-nav.js"></script>
+    <script src="./js/huella.js"></script>
 
 </body>
 </html>

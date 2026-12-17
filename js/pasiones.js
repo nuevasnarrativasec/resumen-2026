@@ -64,4 +64,7 @@
     window.addEventListener('resize', function () {
         if (activeTab) positionTail(activeTab);
     });
+
+    var defaultTab = section.querySelector('.pasiones__tab[data-pasiones-tab="luces"]') || tabs[0];
+    if (defaultTab) activate(defaultTab);
 })();
