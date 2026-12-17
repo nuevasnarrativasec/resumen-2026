@@ -40,6 +40,7 @@
     if(!section || !sticky || !stage) return;
 
     var region = 'peru';
+
     var slidesByRegion = {
         peru: Array.prototype.slice.call(stage.querySelectorAll('.momentos__slide[data-region="peru"]')),
         mundo: Array.prototype.slice.call(stage.querySelectorAll('.momentos__slide[data-region="mundo"]'))
