@@ -1133,6 +1133,13 @@ body{
     scroll-snap-type: x proximity;
     scrollbar-width: none;
 }
+
+@media (max-width: 700px){
+    .titular__tabs{
+        justify-content: flex-start;
+    }
+}
+
     .titular__tabs::-webkit-scrollbar{
         display: none;
     }
@@ -1542,17 +1549,17 @@ ul.titular__track li:nth-child(2){
     }
 
     .favoritas__watermark{
-        font-size: clamp(14rem, 24vw, 22rem);
+        font-size: 15rem;
     }
 
     .cupula__anio{
         font-size: clamp(3.5rem, 35vw, 10rem);
     }
     .conversa__intro .conversa__watermark{
-        font-size: clamp(16rem, 26vw, 24rem);
+        font-size: 15rem;
     }
     .titular__watermark{
-        font-size: clamp(14rem, 26vw, 23rem);
+        font-size: 15rem;
     }
     .favoritas__tag,
     .titular__tag,
@@ -1607,7 +1614,7 @@ ul.titular__track li:nth-child(2){
         font-size: 15rem;
     }
     .momentos__watermark{
-        font-size: clamp(17rem, 27vw, 23rem);
+        font-size: 15rem;
     }
     #nuestro-adn .adn__watermark{
         font-size: clamp(11rem, 24vw, 22rem);
@@ -1619,7 +1626,7 @@ ul.titular__track li:nth-child(2){
         margin-top: 120px;
     }
     #pasiones-que-nos-unen .pasiones__watermark{
-        font-size: clamp(12rem, 23vw, 22rem);
+        font-size: 15rem
     }
     .pasiones__tabs .pasiones__tab.is-active{
         box-shadow: none;
@@ -2639,6 +2646,7 @@ ul.titular__track li:nth-child(2){
         font-size: 0.85rem;
         text-align: center;
         padding: 0 1.5rem;
+        margin-top: 110px;
     }
         .pasiones__hint--mobile img{
             max-width: 17px;
@@ -2836,8 +2844,14 @@ ul.titular__track li:nth-child(2){
 }
 
 @media (max-width: 700px){
+    .cerca__track-wrap{
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+        padding-top: 50px;
+    }
+
     .cerca__card{
-        width: min(18rem, 78vw);
+        width: calc(100vw - 2.4rem);
     }
 
     .cerca__card-body{
@@ -2934,6 +2948,13 @@ ul.titular__track li:nth-child(2){
     scroll-snap-type: x proximity;
     scrollbar-width: none;
 }
+
+@media (max-width: 700px){
+    .coberturas__tabs{
+        justify-content: flex-start;
+    }
+}
+
     .coberturas__tabs::-webkit-scrollbar{
         display: none;
     }
@@ -3378,6 +3399,7 @@ ul.titular__track li:nth-child(2){
 @media (max-width: 700px){
     .renovamos__tabs{
         gap: 0.9rem;
+        margin-top: 100px;
     }
 
     .renovamos__tab{
@@ -3385,6 +3407,10 @@ ul.titular__track li:nth-child(2){
         flex: 1 1 auto;
         height: 3.6rem;
         font-size: 1rem;
+    }
+
+    #gracias .gracias__marquee-row{
+        height: 1000px;
     }
 }
 
@@ -3798,6 +3824,9 @@ ul.titular__track li:nth-child(2){
     }
     .coberturas__stat-desc{
         font-size: 1.1rem;
+    }
+    .adn__intro{
+        overflow: hidden;
     }
 
 }
