@@ -1294,22 +1294,28 @@
         </div>
 
         <img src="./img/dale-play/icon-selecciona.png" alt="Selecciona un elemento" class="pasiones__hint">
+        <div class="pasiones__hint pasiones__hint--mobile">
+            <img src="./img/icon-deslizar.png" alt="">
+            <span>Desliza y selecciona un tema</span>
+        </div>
 
         <div class="pasiones__wrap">
 
             <div class="pasiones__tabs">
-                <button type="button" class="pasiones__tab" data-pasiones-tab="luces" style="--tab-bg: #f8ce3c; --tab-bg-active: #000; --tab-accent: #f7cd3b;">
-                    <img src="./img/pasiones-que-nos-unen/logo-premios-luces-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-luces-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-luces-activo.jpg" alt="Premios Luces" class="pasiones__tab-img">
-                </button>
-                <button type="button" class="pasiones__tab" data-pasiones-tab="somos" style="--tab-bg: #df0007; --tab-bg-active: #fff; --tab-accent: #df0007;">
-                    <img src="./img/pasiones-que-nos-unen/logo-premios-somos-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-somos-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-somos-activo.jpg" alt="Premios Somos" class="pasiones__tab-img">
-                </button>
-                <button type="button" class="pasiones__tab" data-pasiones-tab="dt" style="--tab-bg: #0a0a0a; --tab-bg-active: #fff; --tab-accent: #111;">
-                    <img src="./img/pasiones-que-nos-unen/logo-premios-dt-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-dt-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-dt-activo.jpg" alt="Premios DT" class="pasiones__tab-img">
-                </button>
-                <button type="button" class="pasiones__tab" data-pasiones-tab="dial" style="--tab-bg: #fff; --tab-bg-active: #fff; --tab-accent: #b9ddfd;">
-                    <img src="./img/pasiones-que-nos-unen/logo-dia-1.png" alt="Día1 Summit" class="pasiones__tab-img">
-                </button>
+                <div class="pasiones__tabs-scroll">
+                    <button type="button" class="pasiones__tab" data-pasiones-tab="luces" style="--tab-bg: #f8ce3c; --tab-bg-active: #000; --tab-accent: #f7cd3b;">
+                        <img src="./img/pasiones-que-nos-unen/logo-premios-luces-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-luces-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-luces-activo.jpg" alt="Premios Luces" class="pasiones__tab-img">
+                    </button>
+                    <button type="button" class="pasiones__tab" data-pasiones-tab="somos" style="--tab-bg: #df0007; --tab-bg-active: #fff; --tab-accent: #df0007;">
+                        <img src="./img/pasiones-que-nos-unen/logo-premios-somos-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-somos-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-somos-activo.jpg" alt="Premios Somos" class="pasiones__tab-img">
+                    </button>
+                    <button type="button" class="pasiones__tab" data-pasiones-tab="dt" style="--tab-bg: #0a0a0a; --tab-bg-active: #fff; --tab-accent: #111;">
+                        <img src="./img/pasiones-que-nos-unen/logo-premios-dt-inactivo.jpg" data-inactive="./img/pasiones-que-nos-unen/logo-premios-dt-inactivo.jpg" data-active="./img/pasiones-que-nos-unen/logo-premios-dt-activo.jpg" alt="Premios DT" class="pasiones__tab-img">
+                    </button>
+                    <button type="button" class="pasiones__tab" data-pasiones-tab="dial" style="--tab-bg: #fff; --tab-bg-active: #fff; --tab-accent: #b9ddfd;">
+                        <img src="./img/pasiones-que-nos-unen/logo-dia-1.png" alt="Día1 Summit" class="pasiones__tab-img">
+                    </button>
+                </div>
 
                 <div class="pasiones__tail" aria-hidden="true"></div>
             </div>
@@ -1518,18 +1524,18 @@
                                 <img src="./img/12-momentos/flecha-blanca.png" alt="">
                             </button>
                             <img src="./img/coberturas/cobertura-leon.jpg" alt="León XIV en Perú" class="coberturas__img is-active" data-frame="0">
-                            <div class="coberturas__boxes">
-                                <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
-                                    <h3>Un despliegue histórico e internacional</h3>
-                                </div>
-                                <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
-                                    <p><b>El Comercio</b> acompañó la visita del Papa León XIV con periodistas desplegados en distintas ciudades del Perú. Juan Pablo León siguió al pontífice desde el Vaticano y durante su gira por Uruguay y Argentina. Crónicas, entrevistas y transmisiones en vivo permitieron narrar este acontecimiento histórico.</p>
-                                </div>
-                                <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
-                                    <span class="coberturas__stat-numero">6</span>
-                                    <span class="coberturas__stat-label">Ciudades</span>
-                                    <p class="coberturas__stat-desc">Ciudades y localidades de la visita papal en el Perú: Lima, Callao, Chiclayo, Santa Cruz, Cusco y Pucallpa.</p>
-                                </div>
+                        </div>
+                        <div class="coberturas__boxes">
+                            <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
+                                <h3>Un despliegue histórico e internacional</h3>
+                            </div>
+                            <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
+                                <p><b>El Comercio</b> acompañó la visita del Papa León XIV con periodistas desplegados en distintas ciudades del Perú. Juan Pablo León siguió al pontífice desde el Vaticano y durante su gira por Uruguay y Argentina. Crónicas, entrevistas y transmisiones en vivo permitieron narrar este acontecimiento histórico.</p>
+                            </div>
+                            <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
+                                <span class="coberturas__stat-numero">6</span>
+                                <span class="coberturas__stat-label">Ciudades</span>
+                                <p class="coberturas__stat-desc">Ciudades y localidades de la visita papal en el Perú: Lima, Callao, Chiclayo, Santa Cruz, Cusco y Pucallpa.</p>
                             </div>
                         </div>
                     </div>
@@ -1545,19 +1551,19 @@
                                 <img src="./img/12-momentos/flecha-blanca.png" alt="">
                             </button>
                             <img src="./img/coberturas/cobertura-fen.jpg" alt="FEN" class="coberturas__img is-active" data-frame="0">
-                            <div class="coberturas__boxes">
-                                <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
-                                    <h3>El Niño: información desde el lugar de los hechos</h3>
-                                </div>
-                                <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
-                                    <p><b>El Comercio</b> mantiene una cobertura permanente del fenómeno El Niño, con periodistas que recorren las zonas afectadas para contar, desde el lugar de los hechos, las emergencias, sus consecuencias y las historias de la población. Un despliegue que continuará con información propia, análisis y fiscalización.</p>
-                                </div>
-                                <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
-                                    <span class="coberturas__stat-pre">Más de</span>
-                                    <span class="coberturas__stat-numero">1200</span>
-                                    <span class="coberturas__stat-label">Notas vinculadas</span>
-                                    <p class="coberturas__stat-desc">al Fenómeno El Niño publicadas</p>
-                                </div>
+                        </div>
+                        <div class="coberturas__boxes">
+                            <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
+                                <h3>El Niño: información desde el lugar de los hechos</h3>
+                            </div>
+                            <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
+                                <p><b>El Comercio</b> mantiene una cobertura permanente del fenómeno El Niño, con periodistas que recorren las zonas afectadas para contar, desde el lugar de los hechos, las emergencias, sus consecuencias y las historias de la población. Un despliegue que continuará con información propia, análisis y fiscalización.</p>
+                            </div>
+                            <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
+                                <span class="coberturas__stat-pre">Más de</span>
+                                <span class="coberturas__stat-numero">1200</span>
+                                <span class="coberturas__stat-label">Notas vinculadas</span>
+                                <p class="coberturas__stat-desc">al Fenómeno El Niño publicadas</p>
                             </div>
                         </div>
                     </div>
@@ -1573,21 +1579,21 @@
                                 <img src="./img/12-momentos/flecha-blanca.png" alt="">
                             </button>
                             <img src="./img/coberturas/cobertura-mundial-de-futbol.jpg" alt="Mundial de fútbol" class="coberturas__img is-active" data-frame="0">
-                            <div class="coberturas__boxes">
-                                <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
-                                    <h3>Deporte Total + Depor: La Copa nuestra</h3>
-                                </div>
-                                <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
-                                    <p>Los 104 partidos del Mundial 2026 fueron seguidos en vivo en todas las plataformas (redes sociales, streaming) de <b>El Comercio</b> y Depor La historica edición impresa de DT brilló a colores en su aniversario 40, mientras que en la web entre ambos sumaron más de 65 millones de páginas vistas con los minuto a minuto, goles y mejores jugadas de la Copa del Mundo, que durante la final tuvo picos de más de 60 mil conectados de audiencia.</p>
-                                </div>
-                                <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
-                                    <span class="coberturas__stat-numero">26.9</span>
-                                    <span class="coberturas__stat-label">Millones de reproducciones</span>
-                                    <p class="coberturas__stat-desc">El YouTube de Depor: el más visto del Perú</p>
-                                </div>
-                                <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="3">
-                                    <p>Deporte Total y Depor apostaron fuerte en YouTube y el resultado fue espectacular: 26,955,794 millones de reproducciones en total con 529 horas de transmisión durante la Copa del Mundo con una parrilla que contó con el Stream Depor, como narración y reacción de los partidos más importantes, y el matinal "Juego en Corto" como apuesta diaria de noticias con la enviada especial Fernanda Huapaya conectándose desde el epicentro de la Copa del Mundo.</p>
-                                </div>
+                        </div>
+                        <div class="coberturas__boxes">
+                            <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
+                                <h3>Deporte Total + Depor: La Copa nuestra</h3>
+                            </div>
+                            <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
+                                <p>Los 104 partidos del Mundial 2026 fueron seguidos en vivo en todas las plataformas (redes sociales, streaming) de <b>El Comercio</b> y Depor La historica edición impresa de DT brilló a colores en su aniversario 40, mientras que en la web entre ambos sumaron más de 65 millones de páginas vistas con los minuto a minuto, goles y mejores jugadas de la Copa del Mundo, que durante la final tuvo picos de más de 60 mil conectados de audiencia.</p>
+                            </div>
+                            <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
+                                <span class="coberturas__stat-numero">26.9</span>
+                                <span class="coberturas__stat-label">Millones de reproducciones</span>
+                                <p class="coberturas__stat-desc">El YouTube de Depor: el más visto del Perú</p>
+                            </div>
+                            <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="3">
+                                <p>Deporte Total y Depor apostaron fuerte en YouTube y el resultado fue espectacular: 26,955,794 millones de reproducciones en total con 529 horas de transmisión durante la Copa del Mundo con una parrilla que contó con el Stream Depor, como narración y reacción de los partidos más importantes, y el matinal "Juego en Corto" como apuesta diaria de noticias con la enviada especial Fernanda Huapaya conectándose desde el epicentro de la Copa del Mundo.</p>
                             </div>
                         </div>
                     </div>
@@ -1604,29 +1610,29 @@
                             </button>
                             <img src="./img/coberturas/cobertura-elecciones-1.jpg" alt="Elecciones generales 2026" class="coberturas__img is-active" data-frame="0">
                             <img src="./img/coberturas/cobertura-elecciones-2.jpg" alt="Elecciones municipales 2026" class="coberturas__img" data-frame="1">
-                            <div class="coberturas__boxes">
-                                <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
-                                    <h3>Una cobertura con impacto y profundidad</h3>
-                                </div>
-                                <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
-                                    <p>El despliegue informativo de <b>El Comercio</b> durante las elecciones generales 2026 estuvo marcado no solo por la cobertura de las actividades y debates en vivo, sino por el análisis a profundidad de las principales propuestas y su impacto potencial en el país para darle a los electores los elementos necesarios para un voto informado.</p>
-                                </div>
-                                <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
-                                    <span class="coberturas__stat-numero">36</span>
-                                    <span class="coberturas__stat-label">Candidatos</span>
-                                    <p class="coberturas__stat-desc">buscaron llegar a Palacio de Gobierno, toda una cifra histórica. El Comercio transmitió en vivo las 3 fechas de los debates oficiales. Y otro debate de 23 candidatos en la sede de la SNI.</p>
-                                </div>
-                                <div class="coberturas__box coberturas__box--titulo" data-frame="1" data-step="3">
-                                    <h3>Análisis e información constante</h3>
-                                </div>
-                                <div class="coberturas__box coberturas__box--texto" data-frame="1" data-step="4">
-                                    <p>El Comercio brindó información constante y detallada de este proceso, incluyendo la transmisión en vivo de los debates del JNE y la organización, junto con América Multimedia, de un debate con los postulantes que en ese momento lideraban las encuestas. En el último tramo además ofreció análisis permanente sobre la evolución de situación de Renovación Popular y el papel del JNE.</p>
-                                </div>
-                                <div class="coberturas__box coberturas__box--stat" data-frame="1" data-step="5">
-                                    <span class="coberturas__stat-numero">26</span>
-                                    <span class="coberturas__stat-label">Partidos políticos</span>
-                                    <p class="coberturas__stat-desc">intentaron a la Alcaldía de Lima, mostrando una vez más la alta fragmentación política y la dificultad de alcanzar consensos.</p>
-                                </div>
+                        </div>
+                        <div class="coberturas__boxes">
+                            <div class="coberturas__box coberturas__box--titulo" data-frame="0" data-step="0">
+                                <h3>Una cobertura con impacto y profundidad</h3>
+                            </div>
+                            <div class="coberturas__box coberturas__box--texto" data-frame="0" data-step="1">
+                                <p>El despliegue informativo de <b>El Comercio</b> durante las elecciones generales 2026 estuvo marcado no solo por la cobertura de las actividades y debates en vivo, sino por el análisis a profundidad de las principales propuestas y su impacto potencial en el país para darle a los electores los elementos necesarios para un voto informado.</p>
+                            </div>
+                            <div class="coberturas__box coberturas__box--stat" data-frame="0" data-step="2">
+                                <span class="coberturas__stat-numero">36</span>
+                                <span class="coberturas__stat-label">Candidatos</span>
+                                <p class="coberturas__stat-desc">buscaron llegar a Palacio de Gobierno, toda una cifra histórica. El Comercio transmitió en vivo las 3 fechas de los debates oficiales. Y otro debate de 23 candidatos en la sede de la SNI.</p>
+                            </div>
+                            <div class="coberturas__box coberturas__box--titulo" data-frame="1" data-step="3">
+                                <h3>Análisis e información constante</h3>
+                            </div>
+                            <div class="coberturas__box coberturas__box--texto" data-frame="1" data-step="4">
+                                <p>El Comercio brindó información constante y detallada de este proceso, incluyendo la transmisión en vivo de los debates del JNE y la organización, junto con América Multimedia, de un debate con los postulantes que en ese momento lideraban las encuestas. En el último tramo además ofreció análisis permanente sobre la evolución de situación de Renovación Popular y el papel del JNE.</p>
+                            </div>
+                            <div class="coberturas__box coberturas__box--stat" data-frame="1" data-step="5">
+                                <span class="coberturas__stat-numero">26</span>
+                                <span class="coberturas__stat-label">Partidos políticos</span>
+                                <p class="coberturas__stat-desc">intentaron a la Alcaldía de Lima, mostrando una vez más la alta fragmentación política y la dificultad de alcanzar consensos.</p>
                             </div>
                         </div>
                     </div>

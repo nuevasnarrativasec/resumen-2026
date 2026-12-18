@@ -1118,16 +1118,25 @@ body{
     position: relative;
     z-index: 1;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 1rem;
     margin-top: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
 }
+    .titular__tabs::-webkit-scrollbar{
+        display: none;
+    }
 
 .titular__tab{
     display: flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     height: 3.6rem;
     min-width: 11rem;
     padding: 0 1.6rem;
@@ -1135,6 +1144,7 @@ body{
     border-radius: 15px;
     background: #fff;
     cursor: pointer;
+    scroll-snap-align: start;
     transition: background 0.2s ease;
 }
 
@@ -1500,15 +1510,124 @@ body{
     }
 
     .aprendizaje__dato-numero{
-        font-size: clamp(2.2rem, 10vw, 3rem);
+        font-size: clamp(4.2rem, 16vw, 3rem);
     }
 
     .aprendizaje__dato-texto{
-        font-size: 0.85rem;
+        font-size: 1.2rem;
     }
 
     .aprendizaje__dato-fuente{
-        font-size: 0.78rem;
+        font-size: 1.2rem;
+    }
+
+    .favoritas__watermark{
+        font-size: clamp(14rem, 24vw, 22rem);
+    }
+
+    .cupula__anio{
+        font-size: clamp(3.5rem, 35vw, 10rem);
+    }
+    .conversa__intro .conversa__watermark{
+        font-size: clamp(16rem, 26vw, 24rem);
+    }
+    .titular__watermark{
+        font-size: clamp(14rem, 26vw, 23rem);
+    }
+    .favoritas__tag,
+    .titular__tag,
+    .aprendizaje__label,
+    #sociales .sociales__tag,
+    #nuestro-adn .adn__tag,
+    #dale-play .conversa__tag,
+    #pasiones-que-nos-unen .pasiones__tag,
+    #mas-cerca-de-ti .cerca__tag,
+    #asi-lo-contamos .coberturas__tag,
+    #nos-renovamos .renovamos__tag,
+    #nuestra-huella .huella__tag,
+    #gracias .gracias__tag{
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+    .favoritas{
+        padding-top: 50px;
+    }
+    .momentos__slide-mes{
+        margin-top: -4.4rem;
+        font-size: clamp(3.2rem, 10vw, 3rem);
+    }
+    .titular__panel-subtitulo{
+        font-size: clamp(2.6rem, 3vw, 2.4rem);
+    }
+    .titular__track-intro{
+        margin-top: 150px;
+    }
+    .aprendizaje__titulo{
+        font-size: clamp(2rem, 7vw, 1.9rem);
+    }
+    .aprendizaje__texto{
+        font-size: 1.1rem;
+    }
+    .adn__stat .adn__stat-counter{
+        font-size: clamp(8rem, 17vw, 15rem);
+    }
+    .adn__photo-section .adn__photo-sticky{
+        height: 70vh;
+    }
+    .adn__block .adn__block-number{
+        font-size: clamp(4.8rem, 6vw, 4.5rem);
+    }
+    .adn__block .adn__block-label{
+        font-size: clamp(1.2rem, 1.8vw, 1.3rem);
+    }
+    .adn__block .adn__block-pre{
+        font-size: clamp(1.2rem, 1.8vw, 1.3rem);
+    }
+    #sociales .sociales__watermark{
+        font-size: 15rem;
+    }
+    .momentos__watermark{
+        font-size: clamp(17rem, 27vw, 23rem);
+    }
+    #nuestro-adn .adn__watermark{
+        font-size: clamp(11rem, 24vw, 22rem);
+    }
+    .sociales__titulo{
+        font-size: clamp(2rem, 3.6vw, 3.1rem);
+    }
+    #sociales .sociales__hint{
+        margin-top: 120px;
+    }
+    #pasiones-que-nos-unen .pasiones__watermark{
+        font-size: clamp(12rem, 23vw, 22rem);
+    }
+    .pasiones__tabs .pasiones__tab.is-active{
+        box-shadow: none;
+    }
+    .pasiones__wrap .pasiones__panel-titulo{
+        font-size: clamp(1.8rem, 2.6vw, 2rem);
+    }
+    #pasiones-que-nos-unen .pasiones__wrap{
+        padding-bottom: 80px;
+    }
+    #mas-cerca-de-ti .cerca__watermark,
+    #asi-lo-contamos .coberturas__watermark{
+        font-size: clamp(13rem, 22vw, 16rem);
+    }
+    #asi-lo-contamos .coberturas__hint{
+        margin-top: 80px;
+    }
+    #nos-renovamos .renovamos__watermark{
+        font-size: clamp(18rem, 26vw, 23rem);
+    }
+    #nuestra-huella .huella__watermark{
+        font-size: clamp(6rem, 80vw, 29rem);
+    }
+    #gracias .gracias__watermark{
+        font-size: clamp(15rem, 26vw, 23rem);
+    }
+    #gracias .gracias__club-logo{
+        height: clamp(5rem, 6vw, 4.5rem);
     }
 }
 
@@ -2275,6 +2394,10 @@ body{
     margin-top: 90px;
 }
 
+.pasiones__hint--mobile{
+    display: none;
+}
+
 .pasiones__wrap{
     position: relative;
     z-index: 1;
@@ -2286,6 +2409,9 @@ body{
 
 .pasiones__tabs{
     position: relative;
+}
+
+.pasiones__tabs-scroll{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: clamp(1rem, 2.5vw, 1.75rem);
@@ -2474,9 +2600,47 @@ body{
 }
 
 @media (max-width: 700px){
-    .pasiones__tabs{
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: clamp(1rem, 4vw, 1.75rem);
+    .pasiones__hint{
+        display: none;
+    }
+
+    .pasiones__hint--mobile{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        height: auto;
+        width: auto;
+        margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+        color: #2b2b2b;
+        font-family: 'Roboto', system-ui, sans-serif;
+        font-size: 0.85rem;
+        text-align: center;
+        padding: 0 1.5rem;
+    }
+        .pasiones__hint--mobile img{
+            max-width: 17px;
+            height: auto;
+        }
+
+    .pasiones__tabs-scroll{
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        gap: clamp(1rem, 4vw, 1.75rem);
+    }
+        .pasiones__tabs-scroll::-webkit-scrollbar{
+            display: none;
+        }
+
+    .pasiones__tab{
+        flex: 0 0 auto;
+        width: 48%;
+        scroll-snap-align: start;
     }
 }
 
@@ -2735,16 +2899,25 @@ body{
     position: relative;
     z-index: 1;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 1rem;
     margin-top: clamp(1.5rem, 3vw, 2rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
 }
+    .coberturas__tabs::-webkit-scrollbar{
+        display: none;
+    }
 
 .coberturas__tab{
     display: flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     height: 3.6rem;
     min-width: 11rem;
     padding: 0 1.6rem;
@@ -2756,6 +2929,7 @@ body{
     font-weight: 700;
     font-size: 1rem;
     cursor: pointer;
+    scroll-snap-align: start;
     transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -2793,9 +2967,13 @@ body{
 .coberturas__sticky{
     position: sticky;
     top: 0;
+    display: grid;
+    grid-template-columns: 1fr;
 }
 
 .coberturas__credito{
+    grid-column: 1;
+    grid-row: 1;
     margin: 0 0 0.6rem;
     padding: 0 clamp(1.5rem, 5vw, 5rem);
     color: #6b6b6b;
@@ -2807,6 +2985,8 @@ body{
 
 .coberturas__media{
     position: relative;
+    grid-column: 1;
+    grid-row: 2;
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
@@ -2829,11 +3009,12 @@ body{
 }
 
 .coberturas__boxes{
-    position: absolute;
-    left: 50%;
-    top: 50%;
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    align-self: center;
+    justify-self: center;
     width: min(44%, 25rem);
-    transform: translate(-50%, -50%);
     z-index: 2;
 }
 
@@ -2925,14 +3106,26 @@ body{
         line-height: 1.5;
     }
 
+/* En móvil: la foto queda arriba y los bloques de texto aparecen debajo (ya no superpuestos a la foto) */
 @media (max-width: 760px){
+    .coberturas__sticky{
+        display: block;
+    }
+
+    .coberturas__credito,
+    .coberturas__media{
+        display: block;
+    }
+
     .coberturas__boxes{
-        left: 50%;
-        top: 50%;
-        width: calc(100% - clamp(2rem, 12vw, 4rem));
-        transform: translate(-50%, -50%);
+        position: relative;
+        align-self: auto;
+        justify-self: auto;
+        width: 100%;
+        overflow: hidden;
     }
 }
+
 
 /* ---------- Nos renovamos ---------- */
 
@@ -3314,7 +3507,7 @@ body{
     }
 
     .huella__logo{
-        height: 1.9rem;
+        height: 2.9rem;
     }
 }
 
@@ -3564,6 +3757,18 @@ body{
     .aprendizaje__video,
     .aprendizaje__media{
         background: transparent;
+    }
+    .coberturas__media{
+        aspect-ratio: 1 / 1;
+    }
+    .coberturas__stat-numero{
+        font-size: clamp(4.2rem, 4.5vw, 3.4rem);
+    }
+    .coberturas__box--titulo h3{
+        font-size: clamp(2rem, 2.2vw, 1.9rem);
+    }
+    .coberturas__stat-desc{
+        font-size: 1.1rem;
     }
 
 }
