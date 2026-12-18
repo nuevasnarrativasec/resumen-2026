@@ -1739,6 +1739,7 @@ ul.titular__track li:nth-child(2){
     .cupula__hint{
         justify-content: center;
         font-size: 0.8rem;
+        margin-right: -15%;
     }
 
     .momentos__slide-texto{
