@@ -1296,6 +1296,7 @@ ul.titular__track li:nth-child(2){
 }
 
 .aprendizaje__media--video{
+    height: clamp(18rem, 36vw, 27rem);
     aspect-ratio: 10 / 16;
 }
 
