@@ -1476,13 +1476,13 @@ ul.titular__track li:nth-child(2){
 
     .titular__track{
         align-items: flex-start;
-        gap: 4.5rem;
+        gap: 1.5rem;
         padding: 0;
     }
 
     .titular__track-intro{
         width: 100vw;
-        max-width: 100vw;
+        max-width: 55vw;
         padding: 0 1.2rem;
         box-sizing: border-box;
     }
@@ -1655,7 +1655,7 @@ ul.titular__track li:nth-child(2){
         font-size: clamp(3.2rem, 10vw, 3rem);
     }
     .titular__panel-subtitulo{
-        font-size: clamp(2.6rem, 3vw, 2.4rem);
+        font-size: 1.7rem;
     }
     .titular__track-intro{
         margin-top: 150px;
@@ -1722,9 +1722,11 @@ ul.titular__track li:nth-child(2){
     }
     #nos-renovamos .renovamos__watermark{
         font-size: clamp(18rem, 26vw, 23rem);
+        display: none;
     }
     #nuestra-huella .huella__watermark{
         font-size: clamp(6rem, 80vw, 29rem);
+        display: none;
     }
     #gracias .gracias__watermark{
         font-size: clamp(15rem, 26vw, 23rem);
@@ -1742,6 +1744,21 @@ ul.titular__track li:nth-child(2){
     .momentos__slide-texto{
         font-size: 1rem;
         line-height: 1.6;
+    }
+
+    #nuestro-adn .adn__stat{
+        padding-top: 20px;
+    }
+    .conversa__intro{
+        padding-bottom: 40px;
+    }
+    .momentos__intro{
+        padding-bottom: 80px;
+    }
+    #mas-cerca-de-ti .cerca__titulo,
+    #asi-lo-contamos .coberturas__headline,
+    #nos-renovamos .renovamos__titulo{
+        margin: 1rem 0 0;
     }
 }
 
