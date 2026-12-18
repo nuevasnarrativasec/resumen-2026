@@ -1461,7 +1461,7 @@ ul.titular__track li:nth-child(2){
 
     .titular__track{
         align-items: flex-start;
-        gap: 0;
+        gap: 4.5rem;
         padding: 0;
     }
 
