@@ -61,31 +61,32 @@
             }
         }
 
+        /* En móvil el track es un scroll horizontal nativo (como un carrusel
+           cualquiera): nada de pin ni de traducir el track según el scroll
+           vertical. Se resetean alturas/transform y la función sale temprano. */
         function recalcHeight(){
             if(!hasTrack) return;
+
+            if(window.matchMedia('(max-width: 700px)').matches){
+                trackSticky.style.height = '';
+                trackSection.style.height = '';
+                track.style.transform = '';
+                maxTranslate = 0;
+                return;
+            }
+
             var wrapStyle = getComputedStyle(trackWrap);
             var wrapInnerWidth = trackWrap.clientWidth - parseFloat(wrapStyle.paddingLeft) - parseFloat(wrapStyle.paddingRight);
             maxTranslate = Math.max(track.scrollWidth - wrapInnerWidth, 0);
             var scrollDistance = maxTranslate * 1.1;
 
-            /* En mobile cada ítem pasa a apilarse en columna y es mucho más alto que el 70vh pensado
-               para la fila de escritorio: la pestaña sticky toma la altura real del ítem más alto para
-               que el texto no quede cortado ni sobre espacio vacío debajo de los ítems más cortos */
-            if(window.matchMedia('(max-width: 700px)').matches){
-                var items = Array.prototype.slice.call(track.children);
-                var tallest = items.reduce(function(max, item){
-                    return Math.max(max, item.offsetHeight);
-                }, 0);
-                trackSticky.style.height = tallest + 'px';
-            } else {
-                trackSticky.style.height = '';
-            }
-
+            trackSticky.style.height = '';
             trackSection.style.height = (trackSticky.offsetHeight + scrollDistance) + 'px';
         }
 
         function update(){
             if(!hasTrack) return;
+            if(window.matchMedia('(max-width: 700px)').matches) return;
             var rect = trackSection.getBoundingClientRect();
             var scrollRange = trackSection.offsetHeight - trackSticky.offsetHeight;
             var scrolled = -rect.top;

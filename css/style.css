@@ -663,6 +663,7 @@ body{
     border-top: 1px solid rgba(255, 255, 255, 0.3);
     width: 100%;
     max-width: 24rem;
+    display: none;
 }
 
 .director__nombre{
@@ -672,6 +673,7 @@ body{
     font-weight: 400;
     font-size: clamp(1.4rem, 2.4vw, 1.9rem);
     line-height: 1.25;
+    margin-top: 15px;
 }
 
 .director__cargo{
@@ -691,6 +693,7 @@ body{
 
     .director__video-wrap{
         width: min(20rem, 70vw);
+        margin: 0 auto;
     }
 }
 
@@ -1451,12 +1454,24 @@ ul.titular__track li:nth-child(2){
 
 @media (max-width: 700px){
     .titular__track-sticky{
+        position: static;
+        top: auto;
+        height: auto;
+        overflow: visible;
         align-items: flex-start;
     }
 
     .titular__track-wrap{
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
         padding: 0;
         margin-top: 2rem;
+    }
+
+    .titular__track-wrap::-webkit-scrollbar{
+        display: none;
     }
 
     .titular__track{
@@ -1498,7 +1513,7 @@ ul.titular__track li:nth-child(2){
     .aprendizaje__media--video{
         flex: none;
         width: 100vw;
-        max-width: 100vw;
+        max-width: 75vw;
         height: auto;
         aspect-ratio: 9 / 16;
         padding: 0 1.2rem;
@@ -1550,16 +1565,72 @@ ul.titular__track li:nth-child(2){
 
     .favoritas__watermark{
         font-size: 15rem;
+        display: none;
     }
 
     .cupula__anio{
         font-size: clamp(3.5rem, 35vw, 10rem);
     }
+    .cupula{
+        display: flex;
+        flex-direction: column-reverse;
+    }
+    .cupula__contenido{
+        z-index: auto;
+    }
+    .cupula__anio{
+        position: relative;
+        z-index: 4;
+    }
+    .cupula__hint{
+        position: relative;
+        z-index: 4;
+    }
+    .cupula__edificio{
+        z-index: 3;
+        margin-top: -13rem;
+    }
+    .cupula__menu{
+        position: relative;
+        z-index: 1;
+        width: 62%;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: 0;
+        height: 3.4rem;
+    }
+    .cupula__menu-track{
+        width: 100%;
+        height: 100%;
+        background: #f7cd3b;
+    }
+    .cupula__menu-list{
+        width: 100%;
+        height: 100%;
+        align-items: flex-start;
+    }
+    .cupula__menu-list li{
+        flex: none;
+        width: 100%;
+        border-right: none;
+        box-sizing: border-box;
+    }
+    .cupula__menu-list button{
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: left;
+        white-space: normal;
+        font-size: .9rem;
+        padding: .9rem 1.4rem;
+    }
     .conversa__intro .conversa__watermark{
         font-size: 15rem;
+        display: none;
     }
     .titular__watermark{
         font-size: 15rem;
+        display: none;
     }
     .favoritas__tag,
     .titular__tag,
@@ -1612,21 +1683,25 @@ ul.titular__track li:nth-child(2){
     }
     #sociales .sociales__watermark{
         font-size: 15rem;
+        display: none;
     }
     .momentos__watermark{
         font-size: 15rem;
+        display: none;
     }
     #nuestro-adn .adn__watermark{
         font-size: clamp(11rem, 24vw, 22rem);
+        display: none;
     }
     .sociales__titulo{
         font-size: clamp(2rem, 3.6vw, 3.1rem);
     }
     #sociales .sociales__hint{
-        margin-top: 120px;
+        margin-top: 60px;
     }
     #pasiones-que-nos-unen .pasiones__watermark{
-        font-size: 15rem
+        font-size: 15rem;
+        display: none;
     }
     .pasiones__tabs .pasiones__tab.is-active{
         box-shadow: none;
@@ -1640,6 +1715,7 @@ ul.titular__track li:nth-child(2){
     #mas-cerca-de-ti .cerca__watermark,
     #asi-lo-contamos .coberturas__watermark{
         font-size: clamp(13rem, 22vw, 16rem);
+        display: none;
     }
     #asi-lo-contamos .coberturas__hint{
         margin-top: 80px;
@@ -1652,9 +1728,20 @@ ul.titular__track li:nth-child(2){
     }
     #gracias .gracias__watermark{
         font-size: clamp(15rem, 26vw, 23rem);
+        display: none;
     }
     #gracias .gracias__club-logo{
         height: clamp(5rem, 6vw, 4.5rem);
+    }
+
+    .cupula__hint{
+        justify-content: center;
+        font-size: 0.8rem;
+    }
+
+    .momentos__slide-texto{
+        font-size: 1rem;
+        line-height: 1.6;
     }
 }
 
@@ -2646,7 +2733,7 @@ ul.titular__track li:nth-child(2){
         font-size: 0.85rem;
         text-align: center;
         padding: 0 1.5rem;
-        margin-top: 110px;
+        margin-top: 60px;
     }
         .pasiones__hint--mobile img{
             max-width: 17px;
@@ -2729,6 +2816,7 @@ ul.titular__track li:nth-child(2){
     font-weight: 700;
     font-size: clamp(2rem, 4vw, 3.4rem);
     line-height: 1.1;
+    margin-top: 80px;
 }
 
 .cerca__track-section{
@@ -2915,6 +3003,7 @@ ul.titular__track li:nth-child(2){
     font-weight: 700;
     font-size: clamp(2rem, 4vw, 3.4rem);
     line-height: 1.1;
+        margin-top: 80px;
 }
 
 .coberturas__hint{
@@ -3115,7 +3204,7 @@ ul.titular__track li:nth-child(2){
         margin: 0;
         color: #222;
         font-family: 'Roboto', system-ui, sans-serif;
-        font-size: 0.9rem;
+        font-size: 1rem;
         line-height: 1.6;
     }
 
@@ -3229,6 +3318,7 @@ ul.titular__track li:nth-child(2){
     font-weight: 700;
     font-size: clamp(2rem, 4vw, 3.4rem);
     line-height: 1.1;
+    margin-top: 80px;
 }
 
 .renovamos__tabs{
@@ -3658,6 +3748,7 @@ ul.titular__track li:nth-child(2){
     letter-spacing: 0.02em;
     text-transform: uppercase;
     padding: 0.5rem 1rem;
+    margin: 0 0 1rem;
 }
 
 .gracias__body{
@@ -3758,16 +3849,45 @@ ul.titular__track li:nth-child(2){
 }
 
 @media (max-width: 700px){
-    .gracias__header{
-        flex-direction: column;
-    }
-
     .gracias__body{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
         gap: 1.25rem;
     }
 
+    .gracias__content,
+    .gracias__header{
+        display: contents;
+    }
+
+    .gracias__tag{
+        order: 1;
+        flex: 1 0 100%;
+        max-width: fit-content;
+    }
+
+    .gracias__titulo{
+        order: 2;
+        flex: 1 0 100%;
+        max-width: none;
+    }
+
     .gracias__smiley{
+        order: 3;
         width: 3rem;
+        flex: 0 0 auto;
+    }
+
+    .gracias__club-logo{
+        order: 4;
+        flex: 0 0 auto;
+    }
+
+    .gracias__texto{
+        order: 5;
+        flex: 1 0 100%;
+        max-width: none;
     }
 
     .favoritas__titulo-main,
@@ -3779,7 +3899,7 @@ ul.titular__track li:nth-child(2){
         padding-top: 0;
     }
     .conversa__dato-numero{
-        font-size: clamp(5rem, 6vw, 5rem);
+        font-size: clamp(3.2rem, 6vw, 5rem);
     }
     .conversa__track-sticky{
         height: 85vh;
@@ -3823,7 +3943,7 @@ ul.titular__track li:nth-child(2){
         font-size: clamp(2rem, 2.2vw, 1.9rem);
     }
     .coberturas__stat-desc{
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
     .adn__intro{
         overflow: hidden;
@@ -3887,7 +4007,7 @@ ul.titular__track li:nth-child(2){
     padding: 0.9rem 0.6rem 1.15rem;
     border: none;
     /*border-radius: 999px 0 0 999px;*/
-    background: #f7cd3b;
+    background: #000;
     /*box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);*/
     cursor: pointer;
     opacity: 0;
@@ -3895,6 +4015,9 @@ ul.titular__track li:nth-child(2){
     pointer-events: none;
     transform: translateX(12px);
     transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
+    color: #fff;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
 }
 
 .side-nav.is-visible .side-nav__toggle{
@@ -3910,7 +4033,7 @@ ul.titular__track li:nth-child(2){
     justify-content: center;
     width: 1.6rem;
     height: 1.6rem;
-    border: 1.5px solid #1a1a1a;
+    border: 1px solid #fff;
     border-radius: 50%;
     transition: transform 0.3s ease;
 }
@@ -3931,7 +4054,7 @@ ul.titular__track li:nth-child(2){
     font-weight: 700;
     font-size: 0.85rem;
     letter-spacing: 0.08em;
-    color: #1a1a1a;
+    color: #fff;
 }
 
 .side-nav__scrim{
@@ -4006,7 +4129,7 @@ ul.titular__track li:nth-child(2){
 
 .side-nav__list a{
     display: block;
-    padding: 1.15rem 1rem;
+    padding: .5rem 1rem;
     text-align: center;
     font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
     font-weight: 700;
