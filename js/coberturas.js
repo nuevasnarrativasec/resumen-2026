@@ -4,6 +4,7 @@
 
     var tabs = Array.prototype.slice.call(section.querySelectorAll('.coberturas__tab'));
     var panels = Array.prototype.slice.call(section.querySelectorAll('.coberturas__panel'));
+    var nextBtns = Array.prototype.slice.call(section.querySelectorAll('.coberturas__next'));
 
     var RATIO = 3; // múltiplo de 100vh de scroll por bloque de texto
     var SLIDE = 36; // px de desplazamiento vertical al entrar/salir
@@ -94,32 +95,42 @@
     }
 
     /* Pestañas: una sola cobertura visible a la vez */
+    function activateTab(target){
+        tabs.forEach(function(t){
+            var active = t.dataset.tab === target;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        var activePanel = null;
+        panels.forEach(function(p){
+            var active = p.dataset.panel === target;
+            p.classList.toggle('is-active', active);
+            if(active) activePanel = p;
+        });
+
+        onResize();
+
+        if(activePanel){
+            requestAnimationFrame(function(){
+                activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+    }
+
     tabs.forEach(function(tab){
         tab.addEventListener('click', function(){
             if(tab.classList.contains('is-active')) return;
+            activateTab(tab.dataset.tab);
+        });
+    });
 
-            var target = tab.dataset.tab;
-
-            tabs.forEach(function(t){
-                var active = t === tab;
-                t.classList.toggle('is-active', active);
-                t.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
-
-            var activePanel = null;
-            panels.forEach(function(p){
-                var active = p.dataset.panel === target;
-                p.classList.toggle('is-active', active);
-                if(active) activePanel = p;
-            });
-
-            onResize();
-
-            if(activePanel){
-                requestAnimationFrame(function(){
-                    activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
+    /* Flecha: avanza a la siguiente cobertura, cíclicamente */
+    nextBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+            var currentIndex = tabs.findIndex(function(t){ return t.classList.contains('is-active'); });
+            var nextIndex = (currentIndex + 1) % tabs.length;
+            activateTab(tabs[nextIndex].dataset.tab);
         });
     });
 })();

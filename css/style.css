@@ -1240,7 +1240,7 @@ body{
 .titular__track{
     position: relative;
     display: flex;
-    gap: clamp(3rem, 6vw, 5rem);
+    gap: clamp(1rem, 2vw, 1rem);
     list-style: none;
     margin: 0;
     padding: 0 clamp(1.5rem, 5vw, 5rem) 0 0;
@@ -2836,6 +2836,28 @@ body{
     transform: translate(-50%, -50%);
     z-index: 2;
 }
+
+.coberturas__next{
+    position: absolute;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    width: clamp(2.4rem, 4vw, 3.4rem);
+    height: clamp(2.4rem, 4vw, 3.4rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 0.2s ease;
+}
+    .coberturas__next img{
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    .coberturas__next:hover{
+        transform: scale(1.08);
+    }
 
 .coberturas__box{
     position: absolute;
