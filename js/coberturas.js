@@ -7,6 +7,7 @@
     var nextBtns = Array.prototype.slice.call(section.querySelectorAll('.coberturas__next'));
 
     var RATIO = 3; // múltiplo de 100vh de scroll por bloque de texto
+    var RATIO_MOBILE = 1.6; // en móvil, menos scroll por bloque para que las cajas aparezcan más rápido
     var SLIDE = 36; // px de desplazamiento vertical al entrar/salir
     var mobileLayout = window.matchMedia('(max-width: 760px)');
 
@@ -38,7 +39,8 @@
 
     function recalcStage(s){
         if(!s.count) return;
-        var unit = window.innerHeight * RATIO;
+        var ratio = mobileLayout.matches ? RATIO_MOBILE : RATIO;
+        var unit = window.innerHeight * ratio;
         s.scrollRange = unit * s.count;
         var stickyHeight = s.sticky.offsetHeight;
         s.stage.style.height = (stickyHeight + s.scrollRange) + 'px';
