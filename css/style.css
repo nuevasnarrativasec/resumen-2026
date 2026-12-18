@@ -93,7 +93,7 @@ body{
     font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(3.5rem, 15vw, 14rem);
+    font-size: 20rem;
     line-height: 0.95;
     letter-spacing: -0.01em;
     will-change: transform;
@@ -531,6 +531,7 @@ body{
     display: flex;
     align-items: center;
     gap: clamp(2rem, 6vw, 5rem);
+    justify-content: center;
 }
 
 .director__video-wrap{
@@ -704,6 +705,7 @@ body{
     position: relative;
     overflow: hidden;
     padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 5rem) clamp(2.5rem, 6vw, 4rem);
+    padding-bottom: 180px;
 }
 
 .momentos__watermark{
@@ -724,6 +726,7 @@ body{
     line-height: 1;
     pointer-events: none;
     user-select: none;
+    font-size: 29rem;
 }
 
 .momentos__stat{
@@ -1070,6 +1073,7 @@ body{
     pointer-events: none;
     user-select: none;
     text-align: left;
+    font-size: 29rem;
 }
 
 .titular__tag{
@@ -1109,6 +1113,7 @@ body{
     color: #2b2b2b;
     font-family: 'Roboto', system-ui, sans-serif;
     font-size: 0.85rem;
+    margin-top: 180px;
 }
     .titular__hint img{
         max-width: 17px;
@@ -1119,7 +1124,7 @@ body{
     z-index: 1;
     display: flex;
     flex-wrap: nowrap;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 1rem;
     margin-top: 1rem;
     overflow-x: auto;
@@ -1195,7 +1200,7 @@ body{
 
 .titular__track-intro{
     flex: none;
-    width: min(15rem, 65vw);
+    width: min(12rem, 65vw);
 }
 
 .titular__panel-subtitulo{
@@ -1250,12 +1255,22 @@ body{
 .titular__track{
     position: relative;
     display: flex;
-    gap: clamp(1rem, 2vw, 1rem);
+    gap: 4rem;
     list-style: none;
     margin: 0;
     padding: 0 clamp(1.5rem, 5vw, 5rem) 0 0;
     width: max-content;
     will-change: transform;
+}
+
+ul.titular__track li:nth-child(2){
+    gap: 4rem;
+}
+
+@media (min-width: 701px){
+    .titular__panel[data-panel="ecdata"] .titular__track > li:nth-child(2){
+        margin-left: -2rem;
+    }
 }
 
 .aprendizaje{
@@ -1403,6 +1418,10 @@ body{
     font-weight: 900;
     font-size: clamp(2.2rem, 4vw, 3rem);
     line-height: 0.85;
+}
+
+.aprendizaje__dato-numero-plus{
+    -webkit-text-stroke: 1.5px currentColor;
 }
 
 .aprendizaje__dato-texto{
@@ -1641,7 +1660,7 @@ body{
 
 .adn__intro{
     position: relative;
-    overflow: hidden;
+    /*overflow: hidden;*/
     padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 5rem) clamp(1.5rem, 4vw, 2.5rem);
 }
 
@@ -1659,7 +1678,7 @@ body{
     font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(7rem, 24vw, 22rem);
+    font-size: 29rem;
     line-height: 1;
     pointer-events: none;
     user-select: none;
@@ -1698,6 +1717,7 @@ body{
     align-items: center;
     text-align: center;
     padding: clamp(1rem, 4vw, 2rem) 1.5rem clamp(2rem, 6vw, 4rem);
+    padding-top: 150px;
 }
 
 .adn__stat-label{
@@ -1888,6 +1908,7 @@ body{
     line-height: 1;
     pointer-events: none;
     user-select: none;
+    font-size: 29rem;
 }
 
 .conversa__tag{
@@ -1921,7 +1942,7 @@ body{
     position: relative;
     z-index: 1;
     padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5rem) 0;
-    padding-top: 0;
+    padding-top: 65px;
 }
 
 .conversa__content{
@@ -2353,7 +2374,7 @@ body{
     font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(7rem, 23vw, 22rem);
+    font-size: clamp(7rem, 29vw, 25rem);
     line-height: 1;
     pointer-events: none;
     user-select: none;
@@ -2391,7 +2412,7 @@ body{
     margin: clamp(2.5rem, 6vw, 4rem) auto 0;
     height: 1.5rem;
     width: auto;
-    margin-top: 90px;
+    margin-top: 190px;
 }
 
 .pasiones__hint--mobile{
@@ -2653,7 +2674,7 @@ body{
 
 .cerca__intro{
     position: relative;
-    overflow: hidden;
+    /*overflow: hidden;*/
     padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 5rem) 0;
 }
 
@@ -2668,10 +2689,11 @@ body{
     font-family: "ivypresto-headline", 'IvyPresto Headline', 'Playfair Display', serif;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: clamp(6rem, 22vw, 16rem);
+    font-size: clamp(8rem, 25vw, 21rem);
     line-height: 1;
     pointer-events: none;
     user-select: none;
+    font-size: 29rem;
 }
 
 .cerca__tag{
@@ -2718,7 +2740,8 @@ body{
     width: 100%;
     overflow: hidden;
     padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 5vw, 5rem) clamp(2.5rem, 6vw, 4rem);
-    padding-top: 80px;
+    padding-top: 240px;
+    margin-bottom: 50px;
 }
 
 .cerca__track{
@@ -2850,6 +2873,7 @@ body{
     line-height: 1;
     pointer-events: none;
     user-select: none;
+    font-size: 29rem;
 }
 
 .coberturas__tag{
@@ -2889,7 +2913,7 @@ body{
     color: #2b2b2b;
     font-family: 'Roboto', system-ui, sans-serif;
     font-size: 0.85rem;
-    margin-top: 180px;
+    margin-top: 280px;
 }
     .coberturas__hint img{
         max-width: 17px;
@@ -2900,7 +2924,7 @@ body{
     z-index: 1;
     display: flex;
     flex-wrap: nowrap;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 1rem;
     margin-top: clamp(1.5rem, 3vw, 2rem);
     overflow-x: auto;
@@ -3156,6 +3180,7 @@ body{
     line-height: 1;
     pointer-events: none;
     user-select: none;
+    font-size: 29rem;
 }
 
 .renovamos__tag{
@@ -3192,6 +3217,7 @@ body{
     gap: 1.25rem;
     margin-top: clamp(2.5rem, 10vw, 9rem);
     justify-content: center;
+    margin-top: 230px;
 }
 
 .renovamos__tab{
@@ -3566,6 +3592,7 @@ body{
     overflow: hidden;
     background: #fffdf6;
     padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    padding-top: 90px;
 }
 
 .gracias__intro{
@@ -3589,6 +3616,7 @@ body{
     line-height: 1;
     pointer-events: none;
     user-select: none;
+    font-size: 29rem;
 }
 
 .gracias__tag{
