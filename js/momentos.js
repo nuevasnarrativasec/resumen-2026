@@ -136,6 +136,11 @@
         if(toggleWrap) toggleWrap.classList.toggle('is-mundo', region === 'mundo');
         stage.setAttribute('data-region', region);
 
+        // Al cambiar de galería, siempre se empieza a ver desde enero: sin esto,
+        // el índice se mantiene atado al scroll actual y mostraría el mes en el
+        // que iba la galería anterior, no el primero de la nueva.
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
         update();
     }
 

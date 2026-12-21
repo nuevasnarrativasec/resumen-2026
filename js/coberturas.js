@@ -15,11 +15,12 @@
         var sticky = stage.querySelector('.coberturas__sticky');
         var imgs = Array.prototype.slice.call(stage.querySelectorAll('.coberturas__img'));
         var boxesWrap = stage.querySelector('.coberturas__boxes');
+        var nextBtn = stage.querySelector('.coberturas__next');
         var boxes = Array.prototype.slice.call(stage.querySelectorAll('.coberturas__box')).sort(function(a, b){
             return (parseInt(a.dataset.step, 10) || 0) - (parseInt(b.dataset.step, 10) || 0);
         });
 
-        return { stage: stage, sticky: sticky, imgs: imgs, boxesWrap: boxesWrap, boxes: boxes, count: boxes.length, scrollRange: 0 };
+        return { stage: stage, sticky: sticky, imgs: imgs, boxesWrap: boxesWrap, nextBtn: nextBtn, boxes: boxes, count: boxes.length, scrollRange: 0 };
     });
 
     /* El bloque entra con fade + parallax de abajo hacia arriba, se mantiene y luego sale antes de que aparezca el siguiente */
@@ -74,6 +75,12 @@
 
         if(s.boxesWrap && s.boxes[index]){
             s.boxesWrap.style.height = mobileLayout.matches ? (s.boxes[index].offsetHeight + 'px') : '';
+        }
+
+        /* La flecha para avanzar solo aparece una vez que se terminó de leer
+           el último bloque de información de la foto mostrada. */
+        if(s.nextBtn){
+            s.nextBtn.classList.toggle('is-visible', isLast && t >= 0.2);
         }
     }
 

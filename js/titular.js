@@ -20,15 +20,13 @@
 
     panels.forEach(function(panel){
         var name = panel.dataset.panel;
-        var trackSection = panel.querySelector('.titular__track-section');
         var trackSticky = panel.querySelector('.titular__track-sticky');
         var trackWrap = panel.querySelector('.titular__track-wrap');
         var track = panel.querySelector('.titular__track');
         var video = panel.querySelector('.aprendizaje__video');
         var mediaWrap = panel.querySelector('.aprendizaje__media--video');
         var playBtn = panel.querySelector('.aprendizaje__play-btn');
-        var hasTrack = !!(trackSection && trackSticky && trackWrap && track);
-        var maxTranslate = 0;
+        var hasTrack = !!(trackSticky && trackWrap && track);
 
         if(video && window.VideoManager) window.VideoManager.register(video);
 
@@ -61,40 +59,6 @@
             }
         }
 
-        /* En móvil el track es un scroll horizontal nativo (como un carrusel
-           cualquiera): nada de pin ni de traducir el track según el scroll
-           vertical. Se resetean alturas/transform y la función sale temprano. */
-        function recalcHeight(){
-            if(!hasTrack) return;
-
-            if(window.matchMedia('(max-width: 700px)').matches){
-                trackSticky.style.height = '';
-                trackSection.style.height = '';
-                track.style.transform = '';
-                maxTranslate = 0;
-                return;
-            }
-
-            var wrapStyle = getComputedStyle(trackWrap);
-            var wrapInnerWidth = trackWrap.clientWidth - parseFloat(wrapStyle.paddingLeft) - parseFloat(wrapStyle.paddingRight);
-            maxTranslate = Math.max(track.scrollWidth - wrapInnerWidth, 0);
-            var scrollDistance = maxTranslate * 1.1;
-
-            trackSticky.style.height = '';
-            trackSection.style.height = (trackSticky.offsetHeight + scrollDistance) + 'px';
-        }
-
-        function update(){
-            if(!hasTrack) return;
-            if(window.matchMedia('(max-width: 700px)').matches) return;
-            var rect = trackSection.getBoundingClientRect();
-            var scrollRange = trackSection.offsetHeight - trackSticky.offsetHeight;
-            var scrolled = -rect.top;
-            var progress = scrollRange > 0 ? scrolled / scrollRange : 0;
-            progress = Math.min(Math.max(progress, 0), 1);
-            track.style.transform = 'translateX(' + (-maxTranslate * progress) + 'px)';
-        }
-
         // Panels without a horizontal track have nothing to gate on, so they're
         // always considered "in view" once active. Panels with a track rely on the
         // sticky video wrapper's own visibility (set via stickyObserver below),
@@ -103,8 +67,6 @@
         var data = {
             hasTrack: hasTrack,
             inView: !hasTrack,
-            recalcHeight: recalcHeight,
-            update: update,
             updatePlayState: updatePlayState
         };
 
@@ -114,30 +76,44 @@
             trackSticky.dataset.panelName = name;
             stickyObserver.observe(trackSticky);
         }
+
+        /* Arrastrar con el mouse para desplazar el track; el táctil usa el scroll nativo */
+        if(hasTrack){
+            var isDown = false;
+            var startX = 0;
+            var startScroll = 0;
+
+            trackWrap.addEventListener('pointerdown', function(e){
+                if(e.pointerType === 'touch') return;
+                // No arrancar el drag sobre el botón de play/pausa: si lo capturamos
+                // acá, el pointerup (y el click) se redirige al track en vez de al
+                // botón, y el video deja de poder pausarse/reproducirse con el mouse.
+                if(e.target.closest('.aprendizaje__play-btn')) return;
+                isDown = true;
+                trackWrap.classList.add('is-dragging');
+                startX = e.clientX;
+                startScroll = trackWrap.scrollLeft;
+                trackWrap.setPointerCapture(e.pointerId);
+            });
+
+            trackWrap.addEventListener('pointermove', function(e){
+                if(!isDown) return;
+                trackWrap.scrollLeft = startScroll - (e.clientX - startX);
+            });
+
+            function stopDrag(){
+                isDown = false;
+                trackWrap.classList.remove('is-dragging');
+            }
+
+            trackWrap.addEventListener('pointerup', stopDrag);
+            trackWrap.addEventListener('pointercancel', stopDrag);
+            trackWrap.addEventListener('pointerleave', stopDrag);
+        }
     });
 
     function currentData(){
         return panelData[activePanelName];
-    }
-
-    var ticking = false;
-    function onScroll(){
-        if(!ticking){
-            requestAnimationFrame(function(){
-                var d = currentData();
-                if(d && d.hasTrack) d.update();
-                ticking = false;
-            });
-            ticking = true;
-        }
-    }
-
-    function onResize(){
-        var d = currentData();
-        if(d && d.hasTrack){
-            d.recalcHeight();
-            d.update();
-        }
     }
 
     var initialTab = tabs.filter(function(t){ return t.classList.contains('is-active'); })[0];
@@ -165,31 +141,8 @@
                 // wait for the IntersectionObserver (which only fires after the
                 // browser re-measures layout) before honoring the click.
                 incoming.inView = true;
-                if(incoming.hasTrack){
-                    incoming.recalcHeight();
-                    incoming.update();
-                }
                 incoming.updatePlayState(true);
             }
         });
     });
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-
-    function recalcAllTracks(){
-        panels.forEach(function(panel){
-            var d = panelData[panel.dataset.panel];
-            if(d && d.hasTrack){
-                d.recalcHeight();
-                d.update();
-            }
-        });
-    }
-
-    recalcAllTracks();
-
-    if(document.fonts && document.fonts.ready){
-        document.fonts.ready.then(recalcAllTracks);
-    }
 })();
