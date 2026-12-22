@@ -3956,7 +3956,7 @@ ul.titular__track li:nth-child(2){
 .gracias__marquee-row{
     overflow: hidden;
     width: 100%;
-    height: clamp(300px, 55vw, 800px);
+    height: clamp(300px, 75vw, 1200px);
 }
 
 .gracias__marquee-track{
