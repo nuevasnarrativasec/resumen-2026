@@ -4293,4 +4293,12 @@ ul.titular__track li:nth-child(2){
     .side-nav__list a{
         padding: 0.9rem 0.6rem;
     }
+
+    .hero__titular{
+        font-size: 16rem;
+    }
+    #mas-cerca-de-ti .cerca__hint {
+        margin-top: 50px;
+    }
+
 }
