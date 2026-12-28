@@ -550,7 +550,7 @@ body{
     position: relative;
     flex: none;
     width: min(26rem, 38vw);
-    aspect-ratio: 748 / 1071;
+    aspect-ratio: 9 / 16;
     border-radius: 1.8rem;
     overflow: hidden;
     background: #111;
