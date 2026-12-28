@@ -1706,12 +1706,12 @@ ul.titular__track li:nth-child(2){
     }
     .favorita__titulo{
         margin-top: 0.9rem;
-        font-size: 1.05rem;
+        font-size: 1.2rem;
         line-height: 1.25;
     }
     .favorita__texto{
         margin-top: 0.5rem;
-        font-size: 0.85rem;
+        font-size: 1.1rem;
         line-height: 1.4;
     }
     .favorita__btn{
@@ -1812,14 +1812,14 @@ ul.titular__track li:nth-child(2){
     }
 
     .momentos__slide-texto{
-        font-size: 1rem;
+        font-size: 1.1rem;
         line-height: 1.6;
     }
 
     #nuestro-adn .adn__stat{
         padding-top: 20px;
     }
-    .conversa__intro{
+    #dale-play .conversa__intro{
         padding-bottom: 40px;
     }
     .momentos__intro{
@@ -1829,6 +1829,9 @@ ul.titular__track li:nth-child(2){
     #asi-lo-contamos .coberturas__headline,
     #nos-renovamos .renovamos__titulo{
         margin: 1rem 0 0;
+    }
+    #mas-cerca-de-ti .cerca__card-texto{
+        font-size: 1.1rem;
     }
 }
 
@@ -2148,7 +2151,7 @@ ul.titular__track li:nth-child(2){
     margin: 0 0 1rem;
     color: #333;
     font-family: 'Roboto', system-ui, sans-serif;
-    font-size: 1rem;
+    font-size: 1.1rem;
     line-height: 1.6;
 }
 
@@ -2790,7 +2793,7 @@ ul.titular__track li:nth-child(2){
     margin: 0 0 1rem;
     color: #333;
     font-family: 'Roboto', system-ui, sans-serif;
-    font-size: 1rem;
+    font-size: 1.1rem;
     line-height: 1.6;
 }
 
@@ -3530,7 +3533,7 @@ ul.titular__track li:nth-child(2){
     margin: 0 0 1rem;
     color: #333;
     font-family: 'Roboto', system-ui, sans-serif;
-    font-size: 1rem;
+    font-size: 1.1rem;
     line-height: 1.7;
 }
 
@@ -3734,7 +3737,7 @@ ul.titular__track li:nth-child(2){
     margin: 0 0 1.1rem;
     color: #333;
     font-family: 'Roboto', system-ui, sans-serif;
-    font-size: 1rem;
+    font-size: 1.1rem;
     line-height: 1.7;
 }
 .huella__texto p:last-child{ margin-bottom: 0; }
@@ -3942,7 +3945,7 @@ ul.titular__track li:nth-child(2){
     max-width: 34rem;
     color: #333;
     font-family: 'Roboto', system-ui, sans-serif;
-    font-size: 1rem;
+    font-size: 1.1rem;
     line-height: 1.6;
 }
 
@@ -4083,7 +4086,7 @@ ul.titular__track li:nth-child(2){
         font-size: clamp(2rem, 2.2vw, 1.9rem);
     }
     .coberturas__stat-desc{
-        font-size: 1rem;
+        font-size: 1.1rem;
     }
     .adn__intro{
         overflow: hidden;
