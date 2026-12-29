@@ -13,7 +13,7 @@
 
     function recalcHeight(){
         maxTranslate = Math.max(titular.scrollWidth - sticky.offsetWidth, 0);
-        var scrollDistance = maxTranslate * 1.15;
+        var scrollDistance = maxTranslate * 0.55;
         hero.style.height = 'calc(100vh + ' + scrollDistance + 'px)';
     }
 
