@@ -127,15 +127,25 @@ body{
 }
 
 .hero__scroll{
-    width: 3rem;
-    height: 3rem;
+    width: auto;
+    height: auto;
     border: none;
     background: transparent;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     cursor: pointer;
     padding: 0;
+}
+
+.hero__scroll-label{
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.85;
 }
 
 .hero__scroll img{
